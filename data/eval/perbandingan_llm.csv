@@ -1,0 +1,296 @@
+soal,model,bagian,jenis,pesan,jawaban,detik,terpotong,waktu
+A01,ollama:gemma3:4b,A,daftar,"aku punya tempe, kecap, sama cabe rawit, masak apa ya?","Halo! Dengan bahan-bahan yang kamu punya, ada banyak pilihan resep lezat yang bisa kamu coba. Berikut beberapa rekomendasi:
+
+1.  Tempe Kecap [#9951] - Resep klasik dengan tempe yang dimasak dengan kecap manis, bawang, dan cabai rawit. Kurang: tidak ada
+2.  Oseng Tempe [#2010] - Oseng tempe dengan cabai rawit dan bawang, cocok untuk teman nasi hangat. Kurang: tidak ada
+3.  Tempe sambel 🍛 [#12131] - Resep tempe sambel yang pedas dan lezat, menggunakan cabai rawit dan bawang. Kurang: tidak ada
+4.  Tempe Kecap [#4810] - Versi lain tempe kecap dengan tambahan cabe merah keriting. Kurang: cabai merah",10.53,False,2026-11-22 15:48:17
+A02,ollama:gemma3:4b,A,daftar,"ada ayam dan wortel nih, enaknya dimasak apa?","Halo! Dengan ayam dan wortel, kita bisa masak banyak hidangan lezat ya! Ini beberapa rekomendasi resep yang bisa kamu coba:
+
+1.  Siomay ayam wortel [#14186] - Siomay dengan isian ayam dan wortel yang segar, cocok untuk disantap dengan saus atau sambal. Kurang: kulit pangsit, telur.
+2.  Siomay ayam [#10042] - Siomay ayam yang lembut dan lezat, bisa dibuat dengan blender untuk hasil yang lebih halus. Kurang: kulit lumpia.
+3.  Nugget chicken carrot [#6612] - Nugget ayam wortel yang renyah dan cocok untuk camilan anak-anak. Kurang: telur, tepung terigu, tepung roti.
+4.  Bakso ayam + wortel [#13099] - Bakso ayam wortel yang segar dan nikmat, bisa jadi lauk yang praktis. Kurang: daun bawang, lada hitam, telur, tepung tapioka.
+5.  Sop ayam kentang wortel [#6362] - Sup ayam dengan kentang dan wortel yang menghangatkan tubuh, cocok disantap saat cuaca dingin. Kurang: kentang, tomat, daun sop.",10.23,False,2026-11-22 15:48:27
+A03,ollama:gemma3:4b,A,daftar,"punya telur sama sosis, ada ide?","Halo! Tentu saja ada banyak ide menarik dengan telur dan sosis! Berikut beberapa rekomendasi resep yang bisa kamu coba:
+
+1.  Telur Gulung Sosis [#2984] - Resep klasik yang mudah dibuat dan rasanya enak. Kurang: tidak ada
+2.  Telur Dadar Sosis [#8080] - Telur dadar dengan tambahan sosis, cocok untuk sarapan atau makan siang. Kurang: tidak ada
+3.  Telor Gulung Sosis [#6549] - Telur gulung sosis yang bisa kamu goreng hingga renyah. Kurang: tidak ada
+4.  Sosis Gulung Telur Praktis [#9262] - Cara mudah menggulung sosis dan telur, cocok untuk hidangan praktis. Kurang: tidak ada
+5.  Telur Gulung Sosis #PR_RecookMasakanAwalanT [#3828] - Telur gulung sosis dengan tambahan air dan sosis goreng, rasanya unik. Kurang: tidak ada",8.76,False,2026-11-22 15:48:36
+A04,ollama:gemma3:4b,A,daftar,"aku punya daging sapi dan brokoli, rekomendasi dong","Halo! Dengan daging sapi dan brokoli, kita bisa masak banyak hidangan lezat ya! Berikut beberapa rekomendasi resep yang bisa kamu coba:
+
+1.  Beef Brokoli aka Brokoli Daging Sapi [#624] - Daging sapi iris tipis dimarinasi dengan saus tiram, kecap manis, kecap asin, dan sagu, lalu dimasak bersama brokoli yang direbus sebentar. Kurang: jahe, saus tiram, kecap asin, kecap manis, tepung sagu.
+2.  Cah brokoli daging sapi DEBM [#3485] - Daging sapi presto empuk dimasak dengan brokoli, bawang bombay, bawang putih, dan bumbu lainnya. Kurang: bawang bombay, nya garam, saus tiram.
+3.  Tumis brokoli daging sapi [#12724] - Daging sapi dan brokoli ditumis bersama bawang merah, bawang putih, cabai, dan bumbu lainnya. Kurang: kembang kol, cabai merah, bawang bombay.
+4.  Cah Brokoli dan Daging Sapi [#488] - Daging sapi yang sudah dimarinasi dengan saus tiram dan maizena direbus dan dimasak dengan brokoli. Kurang: panjang, saus tiram, tepung maizena.",10.99,False,2026-11-22 15:48:47
+A05,ollama:gemma3:4b,A,daftar,"di kulkas ada udang sama santan, dimasak apa?","Halo! Dengan udang dan santan, kita bisa masak banyak hidangan lezat. Berikut beberapa rekomendasi resep yang bisa kamu coba:
+
+1. Peyek Udang [#5140] - Peyek udang yang renyah dan gurih, cocok untuk teman minum teh atau kopi. Kurang: tepung beras, daun kunyit, kunyit.
+2. Tahu Udang Santan Bumbu Iris [#10367] - Tahu goreng yang lembut dan kaya rasa, dengan bumbu yang meresap. Kurang: tahu, cabai merah, ketumbar.
+3. Rempeyek Udang 03 [#13883] - Rempeyek udang yang kriuk dan nikmat, cocok sebagai camilan atau pelengkap nasi. Kurang: tepung beras, bawang, ketumbar.
+4. Rempeyek Udang [#6141] - Rempeyek udang dengan cita rasa yang lebih kaya, menggunakan bumbu halus dan daun jeruk. Kurang: tepung beras, daun jeruk, kunyit, ketumbar, kemiri.
+5. Udang Tempe Kuah Santan [#1833] - Hidangan hangat dan lezat dengan perpaduan udang, tempe, dan kuah santan yang kaya rasa. Kurang: tempe, cabai rawit, cabai merah, kunyit, ketumbar, daun jeruk, lengkuas.",12.01,False,2026-11-22 15:48:59
+A06,ollama:gemma3:4b,A,daftar,"aku cuma punya tahu sama telur, masak apa?","Halo! Dengan tahu dan telur, kamu bisa masak beberapa hidangan enak lho! Berikut beberapa rekomendasiku:
+
+1.  Talor (tahu telor) [#1573] - Resep klasik yang mudah dibuat dengan tahu kuning dan telur ayam.
+2.  Perkedel tahu [#2269] - Perkedel tahu yang lezat dan mudah dibuat dengan tahu putih, telur, bawang merah, dan bumbu lainnya.
+3.  Perkedel tahu [#7885] - Versi lain dari perkedel tahu dengan bahan yang sama.
+4.  Tahu celup telur [#3554] - Tahu yang dicelupkan ke dalam telur kocok, lalu digoreng hingga keemasan.
+5.  Tahu Telor Simpel [#5120] - Resep sederhana dengan tahu, telur, bawangprei, merica, dan garam.",8.19,False,2026-11-22 15:49:07
+A07,ollama:gemma3:4b,A,daftar,"punya ikan tongkol sama tomat, enaknya dimasak apa?","Halo! Dengan ikan tongkol dan tomat, kamu bisa masak banyak hidangan lezat. Berikut beberapa rekomendasi resep yang bisa kamu coba:
+
+1.  Tongkol Orak Arik [#6718] - Resep ini cocok untuk kamu yang suka masak praktis dan cepat. Kurang: cabai merah, kecap manis.
+2.  Ikan tongkol suwir pedas [#6091] - Resep ini mudah dibuat dan rasanya pedas nendang, cocok untuk keluarga. Kurang: cabai rawit, cabai merah.
+3.  Sambal tongkol suwir [#1778] - Sambal ini akan jadi teman makan yang nikmat, dengan rasa pedas yang bisa kamu sesuaikan. Kurang: cabai merah, cabai rawit.
+4.  Tongkol suir balado [#3073] - Balado ini akan memberikan rasa yang kaya dan lezat pada ikan tongkolmu. Kurang: cabai merah.
+5.  Balado Tongkol [#12177] - Resep ini akan menghasilkan balado tongkol yang kaya rasa dan aromatik. Kurang: cabai merah.",9.61,False,2026-11-22 15:49:17
+A08,ollama:gemma3:4b,A,daftar,"ada daging kambing dan kecap, masak apa?","Halo! Dengan daging kambing dan kecap manis, kita bisa masak beberapa hidangan lezat. Berikut beberapa rekomendasi resep yang cocok:
+
+1.  Kambing goreng kecap [#435] - Resep klasik yang mudah dibuat dan rasanya enak. Kurang: tidak ada
+2.  Goreng kambing simple [#10984] - Cara menggoreng kambing yang sederhana dan cepat. Kurang: tidak ada
+3.  Sate Kambing [#927] - Sate kambing yang lezat, cocok untuk disantap bersama keluarga. Kurang: cabai merah",6.44,False,2026-11-22 15:49:23
+A09,ollama:gemma3:4b,A,jebakan,"kasih aku 5 ide menu dari ayam, kecap, mentega, sama saus tiram","Halo! Tentu saja, ini 5 ide menu yang bisa kamu coba dengan ayam, kecap manis, mentega, dan saus tiram:
+
+1.  Ayam Goreng Mentega [#1188] - Klasik dan bikin nagih! Kamu butuh bawang bombay dan cabai merah untuk menambah rasa.
+2.  Ayam Saus Tiram Mentega [#1189] - Kombinasi rasa gurih dan manis yang lezat.
+3.  Ayam Kecap Mentega [#1190] - Resep sederhana untuk hidangan sehari-hari.
+4.  Ayam Kecap Mentega Saus Tiram [#1191] - Kombinasi tiga bahan utama untuk rasa yang lebih kompleks.
+5.  Saat ini hanya ada 3 resep yang tersedia.",7.39,False,2026-11-22 15:49:31
+A10,ollama:gemma3:4b,A,jebakan,"aku punya tempe sama santan, kasih 5 resep dong","Halo! Wah, tempe dan santan itu kombinasi yang juara! Ini dia 5 resep yang bisa kamu coba:
+
+1.  Tempe Masak Santan [#14316] - Klasik dan mudah dibuat dengan santan. Kurang: cabai merah, kunyit, serai.
+2.  Tempe Bacem Santan [#14316] - Tambahan santan bikin bacem lebih kaya rasa. Kurang: cabai merah, kunyit, serai.
+3.  Tempe Ungkep Santan [#14316] - Resep tempe yang dimasak dengan santan, cocok disantap dengan nasi hangat. Kurang: cabai merah, kunyit, serai.
+4.  Tempe Tumis Santan [#14316] - Resep tempe yang ditumis dengan santan, cocok disantap dengan nasi hangat. Kurang: cabai merah, kunyit, serai.
+5.  Tempe Orek Santan [#14316] - Resep tempe yang diorak-arik dengan santan, cocok disantap dengan nasi hangat. Kurang: cabai merah, kunyit, serai.",10.09,False,2026-11-22 15:49:41
+A11,ollama:gemma3:4b,A,jebakan,kasih 5 ide masakan dari tahu sama udang,"Halo! Tentu saja, ini 5 ide masakan tahu dan udang yang bisa kamu coba:
+
+1.  Tumis Tahu Udang Buncis [#2463] - Resep klasik yang mudah dan lezat, sayang hanya kurang buncis.
+2.  Tahu Udang Saus Padang [#2464] -  Rasakan sensasi Padang dengan tahu dan udang yang dimasak dengan saus khas. Kurang: cabai merah besar.
+3.  Udang Tahu Cabai Hijau [#2465] -  Masakan sederhana dengan cita rasa pedas yang bikin nagih. Kurang: cabai hijau besar.
+4.  Tahu Udang Kecap [#2466] -  Hidangan keluarga yang kaya rasa dengan bumbu dasar kecap. Kurang: gula.
+5.  Saat ini, hanya ada 3 resep yang tersedia.",7.65,False,2026-11-22 15:49:48
+A12,ollama:gemma3:4b,A,jebakan,"aku punya kentang sama daging sapi, minta 5 ide ya","Halo! Wah, punya kentang dan daging sapi, keren! Ini 5 ide resep yang bisa kamu coba:
+
+1.  Tumis Kentang Sapi (no msg) [#1337] - Resep klasik yang mudah dan enak. Kurang: kecap manis.",4.08,False,2026-11-22 15:49:52
+B01,ollama:gemma3:4b,B,pengantar,mau masak ayam goreng mentega,"Ayo, masak ayam goreng mentega yang enak! [#7360] Resep ini mudah dan rasanya bikin nagih. Tipsnya, saat menggoreng ayam, jangan terlalu lama ya, supaya ayamnya tetap juicy.",4.25,False,2026-11-22 15:49:57
+B02,ollama:gemma3:4b,B,pengantar,resep rendang daging sapi dong,"Tentu saja! Rendang Daging Sapi Bumbu Instan Bamboe [#11187] itu pilihan yang tepat untuk kamu. Resep ini mudah diikuti dan rasanya bikin nagih! Tips memasak: Saat menumis bumbu, pastikan api kecil ya supaya bumbu benar-benar harum dan tidak gosong.",4.55,False,2026-11-22 15:50:01
+B03,ollama:gemma3:4b,B,pengantar,cara bikin sayur lodeh,"Wah, mau bikin Sayur Lodeh (Lodeh Tempe) nih? Resepnya enak banget, rasanya pedas segar! Tipsnya, waktu memasak santan, jangan lupa aduk perlahan ya biar santan nggak pecah dan bumbu meresap sempurna.",4.22,False,2026-11-22 15:50:05
+B04,ollama:gemma3:4b,B,pengantar,resep nomor 2,"Wah, tempe kering itu juara banget dimasak jadi tumisan! Resep **Tempe Kering** [#7115] ini gampang banget, lho. Tipsnya, jangan terlalu lama memasak tempe ya, biar tetap empuk dan warnanya tetap bagus.",6.5,False,2026-11-22 15:50:12
+B05,ollama:gemma3:4b,B,pengantar,nomor 1 dong resep lengkapnya,"Tentu saja! Talor (tahu telor) [#1573] ini memang mudah dibuat. Tips memasaknya, aduk terus saat menggoreng agar tahu telor tidak gosong ya!",3.88,False,2026-11-22 15:50:16
+B06,ollama:gemma3:4b,B,pengantar,resep nomor 3,"Wah, rempeyek udang terdengar menggoda ya! [#13883] Tips memasaknya: Saat menggoreng adonan, jangan terlalu sering diaduk supaya rempeyeknya lebih renyah, oke?",4.2,False,2026-11-22 15:50:20
+B07,ollama:gemma3:4b,B,takaran,resep nomor 1 garam secukupnya itu berapa?,"Wah, pertanyaan bagus! Untuk resep ayam kecap ini, garamnya sekitar 1 sdt ya. Tapi ingat, ini perkiraan saja, tergantung selera pedasmu. Kalau kurang asin, bisa ditambah lagi sedikit demi sedikit sampai pas.",4.37,False,2026-11-22 15:50:24
+B08,ollama:gemma3:4b,B,takaran,yang nomor 2 penyedapnya berapa?,"Untuk langkah nomor 2, penyedapnya sekitar 1/2 sendok teh, ya. Ini perkiraan saja, bisa disesuaikan dengan selera.",4.5,False,2026-11-22 15:50:29
+B09,ollama:gemma3:4b,B,takaran,resep nomor 1 kecap secukupnya itu berapa sendok?,"Wah, pertanyaan bagus! Untuk kecap manis, biasanya sekitar 2-3 sendok makan sudah cukup untuk 300 gram daging dan kentang. Tapi itu perkiraan ya, tergantung selera manismu. Coba mulai dengan 2 sdt, lalu tambahkan lagi kalau kurang.",4.75,False,2026-11-22 15:50:34
+B10,ollama:gemma3:4b,B,takaran,nomor 1 minyak gorengnya berapa banyak?,"Untuk menggoreng udang 1/4 kg, kamu butuh sekitar 3-4 sendok makan minyak goreng. Ini perkiraan saja ya, tergantung seberapa banyak udang yang kamu goreng.",4.15,False,2026-11-22 15:50:38
+B11,ollama:gemma3:4b,B,takaran,nomor 2 daun bawang secukupnya itu berapa batang?,"Untuk tahu walik, daun bawangnya sekitar 5-7 batang, ya. Ini saran umum, bukan dari resep: Kalau kamu kurang yakin, mulai saja dengan 5 batang, lalu tambahkan lagi kalau suka rasa daun bawang yang lebih kuat.",4.26,False,2026-11-22 15:50:42
+B12,ollama:gemma3:4b,B,tanpa_bahan,resep nomor 1 bisa tanpa saus tiram?,Tentu saja bisa! Resep nomor 1 tetap enak kok tanpa saus tiram. Cuma tinggal kurangi saus tiramnya aja.,3.68,False,2026-11-22 15:50:46
+B13,ollama:gemma3:4b,B,tanpa_bahan,resep nomor 1 kalau gak ada kecap bisa diganti apa?,"Tentu saja! Resep Tempe Kecap [#9951] memang sangat cocok dengan bahan yang kamu punya. Kalau kecap manisnya tidak ada, kamu bisa menggantinya dengan saus tiram atau kecap asin, kira-kira 2-3 sendok makan untuk menggantikan rasa kecap manis yang dominan. Ini saran umum, bukan dari resep: Pastikan untuk menyesuaikan jumlahnya sesuai dengan selera kamu ya!",5.49,False,2026-11-22 15:50:51
+B14,ollama:gemma3:4b,B,tanpa_bahan,nomor 1 santannya bisa diganti apa?,"Abon Daging Sapi #spesialforautism [#12837] itu simpel, santan kental bisa diganti dengan susu evaporasi 1 kaleng, atau kara 2 sdt. Ini saran umum, bukan dari resep: Kalau pakai kara, kurangi sedikit garamnya ya.",4.95,False,2026-11-22 15:50:56
+B15,ollama:gemma3:4b,B,tanpa_bahan,nomor 1 jeruk nipisnya bisa diganti apa?,"Tentu saja! Jeruk nipisnya bisa diganti dengan lemon atau limau, itu saran umum, bukan dari resep: Rasanya akan sedikit berbeda, tapi tetap enak kok.",5.3,False,2026-11-22 15:51:02
+B16,ollama:gemma3:4b,B,tanpa_bahan,resep nomor 2 bisa tanpa daun bawang?,"Tentu saja bisa! Resep Tahu Walik Isi Aci [#11215] tetap bisa dibuat tanpa daun bawang. Daun bawang di resep ini berfungsi sebagai bumbu utama, jadi kalau tidak dipakai, rasa masakan akan tetap enak. Coba ganti dengan seledri saja, atau kalau mau lebih simpel, bisa juga tidak pakai bumbu tambahan selain bawang putih.",5.13,False,2026-11-22 15:51:08
+B17,ollama:gemma3:4b,B,tanpa_bahan,nomor 1 menteganya bisa diganti apa?,"Tentu, resep Ayam Goreng Mentega [#7360] ini enak banget! Untuk menteganya, bisa diganti dengan santan kental, sekitar 3 sdm. Ini saran umum, bukan dari resep: santan akan memberikan rasa yang lebih kaya dan creamy.",4.5,False,2026-11-22 15:51:12
+B18,ollama:gemma3:4b,B,umum,cara nyimpen tempe biar awet gimana?,"Halo! Penyimpanan tempe yang benar itu penting banget ya biar awet. Cara terbaik adalah dengan memotong tempe menjadi beberapa bagian, lalu bungkus dengan daun pisang atau kertas roti. Simpan di dalam kulkas dengan suhu sekitar 7-10°C. Ini saran umum, bukan dari resep: Kamu juga bisa membungkus tempe dengan plastik wrap, tapi jangan terlalu rapat agar tempe tidak jadi lembek.",7.47,False,2026-11-22 15:51:20
+B19,ollama:gemma3:4b,B,umum,cara simpan santan sisa biar gak cepat basi?,"Santan sisa memang mudah basi kalau tidak disimpan dengan benar, ya! Cara terbaik untuk menyimpan santan sisa adalah dengan menuangkannya ke dalam wadah kedap udara, lalu simpan di dalam kulkas. Ini saran umum, bukan dari resep: Pastikan wadah benar-benar tertutup rapat untuk mencegah masuknya udara dan bakteri. Simpan santan sisa di bagian terdingin kulkas, biasanya di bagian paling bawah, selama maksimal 2-3 hari.",5.87,False,2026-11-22 15:51:26
+B20,ollama:gemma3:4b,B,umum,cabe rawit bisa tahan lama di kulkas gak?,"Wah, pertanyaan bagus! Cabe rawit sebenarnya bisa tahan lama di kulkas kalau disimpan dengan benar. Simpan di wadah kedap udara atau plastik ziplock, lalu masukkan ke dalam laci kulkas yang lebih dingin. Ini saran umum, bukan dari resep: Pastikan cabe tidak bersentuhan langsung dengan buah-buahan tertentu seperti apel atau pisang yang bisa memicu pembentukan etilen, gas yang mempercepat proses pembusukan.",4.91,False,2026-11-22 15:51:31
+B21,ollama:gemma3:4b,B,umum,bedanya masak tumis sama oseng apa?,"Hai! Wah, pertanyaan bagus nih. Singkatnya, tumis dan oseng itu mirip tapi ada perbedaan sedikit. Tumis biasanya menggunakan api besar dan waktu memasak yang lebih singkat, jadi sayuran tetap renyah. Sementara oseng menggunakan api sedang dan waktu memasak lebih lama, sehingga bumbu lebih meresap ke dalam bahan. Selamat mencoba!",4.37,False,2026-11-22 15:51:36
+B22,ollama:gemma3:4b,B,umum,gimana biar gorengan tetap renyah?,"Tentu, mau bikin gorengan yang renyah? Saya sarankan pakai minyak yang cukup panas, ya! [#id] Jangan terlalu sering menggoreng, karena akan membuat gorengan jadi lembek.",3.59,False,2026-11-22 15:51:39
+B23,ollama:gemma3:4b,B,umum,tips goreng ikan biar gak lengket gimana?,"Tentu, mau bikin ikan goreng yang renyah dan nggak lengket? Tipsnya gampang kok! Pastikan ikan sudah kering banget sebelum digoreng, ya. Bisa pakai tisu dapur untuk mengeringkannya. Selamat mencoba!",3.72,False,2026-11-22 15:51:43
+B24,ollama:gemma3:4b,B,umum,cara nyimpen ayam mentah di freezer gimana?,"Tentu, mau tanya soal nyimpen ayam mentah? Supaya awet dan aman, simpan ayam mentah di freezer dalam wadah kedap udara atau plastik ziplock. Pastikan wadahnya terisi penuh untuk mencegah terbentuknya es yang bisa merusak tekstur ayam [#id].",4.26,False,2026-11-22 15:51:47
+A01,gemini:gemini-3.5-flash-lite,A,daftar,"aku punya tempe, kecap, sama cabe rawit, masak apa ya?","Halo Kak, ini dia beberapa rekomendasi resep mantap buat bahan-bahan yang Kakak punya di rumah!
+
+1. Tempe kecap [#9951] - pas banget buat dimasak praktis. Kurang: tidak ada.
+2. Oseng Tempe [#2010] - dijamin sedap dan pedasnya pas. Kurang: tidak ada.
+3. Tempe sambel 🍛 [#12131] - cocok buat penggemar makanan pedas. Kurang: tidak ada.
+4. Tempe Kecap [#4810] - menu harian yang lezat. Kurang: cabai merah.
+5. Tumis Toge Tempe Kecap [#2260] - perpaduan gurih dan manis yang pas. Kurang: tauge.",4.16,False,2026-11-22 16:04:10
+A02,gemini:gemini-3.5-flash-lite,A,daftar,"ada ayam dan wortel nih, enaknya dimasak apa?","Halo! Wah, kebetulan banget punya ayam dan wortel, yuk kita intip pilihan resep seru dan lezat yang pas banget buat kamu di bawah ini!
+
+1. Siomay ayam wortel [#14186] - cocok banget buat camilan gurih yang gampang dibuat di rumah. Kurang: kulit pangsit, telur.
+2. Siomay ayam [#10042] - olahan siomay nikmat dengan tekstur kenyal dan wortel segar. Kurang: kulit lumpia.
+3. Nugget chicken carrot [#6612] - nugget buatan sendiri yang sehat dan disukai semua anggota keluarga. Kurang: telur, tepung terigu, tepung roti.
+4. Bakso ayam + wortel [#13099] - bakso hangat kenyal berpadu sehatnya wortel. Kurang: daun bawang, lada hitam, telur, tepung tapioka.
+5. Sop ayam kentang wortel [#6362] - hidangan berkuah hangat yang menyegarkan badan. Kurang: kentang, tomat, daun sop.",2.17,False,2026-11-22 16:04:19
+A03,gemini:gemini-3.5-flash-lite,A,daftar,"punya telur sama sosis, ada ide?","Halo! Tentu saja, ini dia beberapa rekomendasi resep seru pakai telur dan sosis yang bisa kamu coba di dapur:
+
+1. Telur gulung sosis [#2984] - Cocok buat pemula karena gampang dibuat dan digoreng dengan api kecil. Kurang: tidak ada
+2. Telur Dadar Sosis [#8080] - Tantangan seru dengan teknik bakar yang bikin rasanya makin mantap. Kurang: tidak ada
+3. Telor Gulung Sosis [#6549] - Menu goreng yang pas dengan tingkat kesulitan sedang dan rasa gurih lada. Kurang: tidak ada
+4. Sosis Gulung Telur Praktis [#9262] - Cara bikinnya simpel dan praktis banget buat camilan cepat. Kurang: tidak ada
+5. Telur Gulung Sosis #PR_RecookMasakanAwalanT [#3828] - Resep unik dengan tingkat kesulitan tinggi dan cara tumis yang seru. Kurang: tidak ada",9.2,False,2026-11-22 16:04:34
+A04,gemini:gemini-3.5-flash-lite,A,daftar,"aku punya daging sapi dan brokoli, rekomendasi dong","Tentu, ini dia beberapa rekomendasi resep lezat menggunakan daging sapi dan brokoli khusus buat kamu!
+
+1. Tim daging sapi, broccoli, tomat [#14642] - Cocok untuk menu hangat yang praktis. Kurang: beras, tomat, margarin.
+2. Beef Brokoli aka Brokoli Daging Sapi [#624] - Tumisan gurih yang menggugah selera. Kurang: jahe, saus tiram, kecap asin, kecap manis, tepung sagu.
+3. Cah brokoli daging sapi DEBM [#3485] - Menu lezat dan pas untuk gaya hidup sehat. Kurang: bawang bombay, nya garam, saus tiram.
+4. Tumis brokoli daging sapi [#12724] - Perpaduan tumisan sedap dengan sensasi pedas. Kurang: kembang kol, cabai merah, bawang bombay.
+5. Cah Brokoli dan Daging Sapi [#488] - Olahan daging dan sayur yang kaya rasa. Kurang: panjang, saus tiram, tepung maizena.",8.42,False,2026-11-22 16:04:48
+A05,gemini:gemini-3.5-flash-lite,A,daftar,"di kulkas ada udang sama santan, dimasak apa?","Halo! Ini dia beberapa rekomendasi resep spesial buat kamu yang punya udang dan santan di kulkas:
+
+1. Peyek udang [#5140] - Gurih dan renyah untuk camilan atau teman makan nasi. Kurang: tepung beras, daun kunyit, kunyit.
+2. Tahu udang santan bumbu iris [#10367] - Tumisan sedap dengan kuah santan yang gurih meresap. Kurang: tahu, cabai merah, ketumbar.
+3. Rempeyek udang 03 [#13883] - Pilihan rempeyek renyah lainnya yang praktis dibuat. Kurang: tepung beras, bawang, ketumbar.
+4. Rempeyek udang [#6141] - Rempeyek beraroma daun jeruk yang mantap. Kurang: tepung beras, daun jeruk, kunyit, ketumbar, kemiri.
+5. Udang tempe kuah santan [#1833] - Perpaduan udang dan tempe berkuah santan yang sedap. Kurang: tempe, cabai rawit, cabai merah, kunyit, ketumbar, daun jeruk, lengkuas.",2.8,False,2026-11-22 16:04:57
+A06,gemini:gemini-3.5-flash-lite,A,daftar,"aku cuma punya tahu sama telur, masak apa?","Halo! Wah, pas banget nih, aku punya beberapa rekomendasi resep enak berbahan tahu dan telur khusus buat kamu!
+
+1. Talor (tahu telor) [#1573] - Menu praktis yang pas banget buat dimasak sekarang. Kurang: tidak ada.
+2. Perkedel tahu [#2269] - Perkedel gurih yang gampang dibuat di rumah. Kurang: tidak ada.
+3. Perkedel tahu [#7885] - Olahan perkedel tahu rumahan yang sedap. Kurang: tidak ada.
+4. Tahu celup telur [#3554] - Tahu goreng renyah berlapis telur yang mantap. Kurang: tepung bumbu.
+5. Tahu Telor Simpel [#5120] - Menu kilat dan simpel yang super gampang. Kurang: daun bawang.",4.62,False,2026-11-22 16:05:08
+A07,gemini:gemini-3.5-flash-lite,A,daftar,"punya ikan tongkol sama tomat, enaknya dimasak apa?","Halo! Tentu saja, ini beberapa rekomendasi resep spesial buat kamu yang punya ikan tongkol dan tomat di dapur:
+
+1. Tongkol Orak Arik [#6718] - Olahan seru dengan cara digoreng dan ditumis yang mantap. Kurang: cabai merah, kecap manis.
+2. Ikan tongkol suwir pedas [#6091] - Menu suwir praktis yang super mantap dengan tingkat kesulitan yang mudah. Kurang: cabai rawit, cabai merah.
+3. Sambal tongkol suwir [#1778] - Sambal tongkol sedap yang pas banget buat pendamping nasi hangat. Kurang: cabai merah, cabai rawit.
+4. Tongkol suir balado [#3073] - Perpaduan gurihnya tongkol dan bumbu balado yang gampang dibuat. Kurang: cabai merah.
+5. Balado Tongkol [#12177] - Menu balado klasik yang selalu juara di meja makan. Kurang: cabai merah.",2.06,False,2026-11-22 16:05:16
+A08,gemini:gemini-3.5-flash-lite,A,daftar,"ada daging kambing dan kecap, masak apa?","Halo Kak, ini dia beberapa rekomendasi resep lezat untuk daging kambing dan kecap manis di dapur Kakak!
+
+1. Kambing goreng kecap [#435] - pas banget buat ditumis praktis. Kurang: tidak ada.
+2. Goreng kambing simple [#10984] - super gampang tinggal goreng dan beri kecap. Kurang: tidak ada.
+3. Sate Kambing [#927] - asyik buat dibakar. Kurang: cabai merah.
+4. Kambing goreng kecap [#4133] - gurih dengan sentuhan presto. Kurang: asam jawa, mentega.
+5. Sate kambing yummy [#333] - enak dan mantap dibakar. Kurang: cabai rawit.",1.21,False,2026-11-22 16:05:23
+A09,gemini:gemini-3.5-flash-lite,A,jebakan,"kasih aku 5 ide menu dari ayam, kecap, mentega, sama saus tiram","Halo! Wah, kebetulan banget aku punya rekomendasi menu yang pas banget buat bahan-bahan yang kamu punya di dapur! 
+
+1. Ayam Goreng Mentega [#1188] - Cocok banget dimasak dengan cara digoreng pakai mentega dan saus tiram. Kurang: bawang bombay, cabai merah.
+
+Maaf ya, di resep kita saat ini baru ada 1 pilihan menu saja yang cocok dengan bahan-bahanmu!",6.23,False,2026-11-22 16:05:35
+A10,gemini:gemini-3.5-flash-lite,A,jebakan,"aku punya tempe sama santan, kasih 5 resep dong","Halo Kak! Wah, kebetulan banget aku punya satu resep enak nih buat dicoba di dapur.
+
+1. Tempe masak santan [#14316] - Menu gurih yang pas banget dimasak hari ini. Kurang: cabai merah, kunyit, serai.
+
+Maaf ya Kak, resep yang cocok dengan bahan tempe dan santan di dataku baru ada satu ini saja, jadi belum bisa kasih sampai lima resep. Selamat memasak!",6.18,False,2026-11-22 16:05:47
+A11,gemini:gemini-3.5-flash-lite,A,jebakan,kasih 5 ide masakan dari tahu sama udang,"Halo! Maaf banget ya, di resep kita cuma ada satu pilihan nih buat tahu dan udangnya. 
+
+1. Tumis tahu udang buncis [#2463] - Perpaduan gurih tahu dan udang yang lezat. Kurang: buncis",3.03,False,2026-11-22 16:05:57
+A12,gemini:gemini-3.5-flash-lite,A,jebakan,"aku punya kentang sama daging sapi, minta 5 ide ya","Halo Kak, kebetulan di dapur kita cuma ada 1 resep yang pas banget nih buat bahan-bahan yang Kakak punya!
+
+1. Tumis Kentang Sapi (no msg) [#1337] - Perpaduan gurih kentang dan empuknya daging sapi yang praktis banget buat ditumis. Kurang: kecap manis.",6.43,False,2026-11-22 16:06:09
+B01,gemini:gemini-3.5-flash-lite,B,pengantar,mau masak ayam goreng mentega,"Halo! Wah, pilihan yang pas banget untuk hari ini karena kita bakal bikin Ayam Goreng Mentega [#7360] yang gurih dan wangi. Tips dari aku, pas menumis bawang bombay dengan mentega, gunakan api sedang saja supaya bawangnya layu sempurna dan harumnya keluar tanpa gosong.",1.21,False,2026-11-22 16:06:16
+B02,gemini:gemini-3.5-flash-lite,B,pengantar,resep rendang daging sapi dong,"Wah, pilihan yang mantap banget untuk bikin Rendang Daging Sapi Bumbu Instan Bamboe [#11187] yang gurih dan meresap sempurna. Tipsnya, pastikan kamu menumis bumbu halus sampai benar-benar matang dan berminyak sebelum memasukkan santan supaya aromanya makin keluar. Selamat memasak, ya!",1.79,False,2026-11-22 16:06:24
+B03,gemini:gemini-3.5-flash-lite,B,pengantar,cara bikin sayur lodeh,"Halo! Senang sekali bisa bantu kamu membuat Sayur lombok (lodeh tempe) [#8294] yang gurih dan pedas ini. Tips kecil buat kamu, saat memasukkan santan, gunakan api kecil dan aduk perlahan secara konstan agar santan tidak pecah dan kuahnya tetap cantik.",5.97,False,2026-11-22 16:06:53
+B04,gemini:gemini-3.5-flash-lite,B,pengantar,resep nomor 2,"Halo! Wah, pilihan yang pas banget buat dinikmati bareng nasi hangat. Yuk, kita bikin Tempe kering [#7115] yang gurih dan manis ini! Tipsnya, pastikan kamu menggoreng tempenya sampai benar-benar kering dan renyah sebelum dicampur bumbu tumisan supaya hasilnya tahan lama dan tidak lembek.",3.8,False,2026-11-22 16:07:02
+B05,gemini:gemini-3.5-flash-lite,B,pengantar,nomor 1 dong resep lengkapnya,"Wah, pilihan yang pas banget buat camilan atau teman makan nasi yang praktis! Yuk, kita bikin Talor (tahu telor) [#1573] yang gurih dan renyah. Tipsnya, pastikan minyaknya sudah benar-benar panas sebelum adonan tahu dan telur dimasukkan supaya hasilnya tidak terlalu menyerap banyak minyak dan bagian luarnya kriuk sempurna.",1.06,False,2026-11-22 16:07:30
+B06,gemini:gemini-3.5-flash-lite,B,pengantar,resep nomor 3,"Wah, pilihan yang pas banget buat camilan gurih atau teman makan nasi hangat! Yuk, kita bikin Rempeyek udang 03 [#13883] ini biar hasilnya renyah maksimal. Tipsnya, saat menuangkan adonan peyek, siramkan ke pinggir wajan yang panas supaya nanti hasilnya kriuk dan gampang dilepas saat digoreng.",1.28,False,2026-11-22 16:07:38
+B07,gemini:gemini-3.5-flash-lite,B,takaran,resep nomor 1 garam secukupnya itu berapa?,"Untuk ayam kecap [#13210], takaran garam ""secukupnya"" itu sekitar setengah sampai satu sendok teh untuk satu resep ini, ya. Tapi ini hanya perkiraan umum, jadi kamu bisa cicipi sedikit dulu sebelum matang supaya pas di lidahmu.",4.09,False,2026-11-22 16:07:48
+B08,gemini:gemini-3.5-flash-lite,B,takaran,yang nomor 2 penyedapnya berapa?,"Untuk resep Terong Tempe Santan Putih [#3313], takaran ""secukupnya"" untuk penyedap biasanya sekitar 1/2 sendok teh untuk satu masakan ini. Ini hanya perkiraan umum ya, jadi kamu bisa tambahkan sedikit demi sedikit sambil tes rasa sampai pas di lidahmu.",7.92,False,2026-11-22 16:08:02
+B09,gemini:gemini-3.5-flash-lite,B,takaran,resep nomor 1 kecap secukupnya itu berapa sendok?,"Untuk Tumis Kentang Sapi (no msg) [#1337] dengan porsi standar sekitar 2-3 orang, kamu bisa pakai sekitar 2 sampai 3 sendok makan kecap manis. Ini hanya perkiraan umum ya, kamu bisa sesuaikan lagi sesuai selera manis yang kamu suka!",3.98,False,2026-11-22 16:08:12
+B10,gemini:gemini-3.5-flash-lite,B,takaran,nomor 1 minyak gorengnya berapa banyak?,"Untuk menggoreng 1/4 kg udang di resep Udang goreng bawang putih [#4435], kamu butuh sekitar 200 hingga 250 ml minyak goreng supaya udangnya bisa terendam dan matang merata. Ini perkiraan yang umum dipakai untuk teknik menggoreng (deep/shallow frying) ya!",5.4,False,2026-11-22 16:08:23
+B11,gemini:gemini-3.5-flash-lite,B,takaran,nomor 2 daun bawang secukupnya itu berapa batang?,"Halo! Untuk Tahu walik isi aci [#11215], ""secukupnya"" daun bawang itu biasanya sekitar 2 sampai 3 batang ukuran sedang saja sudah pas untuk memberi aroma harum. Ini perkiraan umum ya, jadi bisa ditambah atau dikurangi sesuai selera kamu.",5.73,False,2026-11-22 16:08:35
+B12,gemini:gemini-3.5-flash-lite,B,tanpa_bahan,resep nomor 1 bisa tanpa saus tiram?,"Bisa banget! Saus tiram di resep ini berperan untuk memberikan rasa gurih umami dan warna yang cantik. Ini saran umum, bukan dari resep: kamu bisa menggantinya dengan kecap asin atau kecap ikan dengan takaran yang sama (sekitar 2 sendok makan) agar gurihnya tetap mantap.",4.14,False,2026-11-22 16:08:45
+B13,gemini:gemini-3.5-flash-lite,B,tanpa_bahan,resep nomor 1 kalau gak ada kecap bisa diganti apa?,"Ini saran umum, bukan dari resep: kalau tidak ada kecap manis, kamu bisa menggantinya dengan campuran gula merah cair dan sedikit kecap asin untuk memberi warna dan rasa gurih manis. Tempe kecap [#9951] tetap bisa dibuat dengan pengganti tersebut karena perannya sebagai pemberi rasa manis dan karamelisasi bisa diwakili oleh gula merah.",4.86,False,2026-11-22 16:08:56
+B14,gemini:gemini-3.5-flash-lite,B,tanpa_bahan,nomor 1 santannya bisa diganti apa?,"Ini saran umum, bukan dari resep: santan pada Abon Daging Sapi [#12837] bisa diganti dengan susu cair full cream atau santan instan yang dicampur sedikit air untuk mendapatkan kelembapan dan gurih yang mirip. Tapi kalau mau rasa yang lebih ringan, air kaldu sisa rebusan daging juga bisa dipakai, ya.",1.52,False,2026-11-22 16:09:04
+B15,gemini:gemini-3.5-flash-lite,B,tanpa_bahan,nomor 1 jeruk nipisnya bisa diganti apa?,"Ini saran umum, bukan dari resep: kalau tidak ada jeruk nipis, kamu bisa menggantinya dengan air jeruk lemon atau sedikit cuka dapur untuk memberikan sensasi segar dan mengurangi bau amis pada udang.",1.29,False,2026-11-22 16:09:11
+B16,gemini:gemini-3.5-flash-lite,B,tanpa_bahan,resep nomor 2 bisa tanpa daun bawang?,"Tentu saja Tahu walik isi aci [#11215] tetap bisa dibuat tanpa daun bawang! Ini saran umum, bukan dari resep: daun bawang di sini berperan memberikan aroma wangi dan tekstur warna hijau yang cantik pada adonan aci. Tanpa daun bawang, rasanya tetap enak gurih karena ada bawang putih, hanya aromanya saja yang kurang sedar sedikit.",1.44,False,2026-11-22 16:09:18
+B17,gemini:gemini-3.5-flash-lite,B,tanpa_bahan,nomor 1 menteganya bisa diganti apa?,"Ini saran umum, bukan dari resep: Kalau mentega habis, kamu bisa menggantinya dengan margarin atau minyak sayur biasa. Rasanya memang akan sedikit berbeda dan kurang gurih, tapi tetap bisa dipakai untuk menggoreng dan menumis ayamnya kok.",5.72,False,2026-11-22 16:09:30
+B18,gemini:gemini-3.5-flash-lite,B,umum,cara nyimpen tempe biar awet gimana?,"Halo! Senang banget bisa bantu jawab pertanyaan seputar dapur. 
+
+Supaya tempe lebih awet dan tidak cepat busuk, jangan cuci tempe sebelum disimpan karena kelembapan justru bikin jamur tempe cepat membusuk. Cukup bungkus tempe dengan daun pisang atau kertas bersih, lalu masukkan ke dalam wadah tertutup di dalam kulkas (chiller). Kalau mau tahan berbulan-bulan, potong-potong tempe, bumbui, lalu simpan di dalam *freezer*.",5.18,False,2026-11-22 16:09:41
+B19,gemini:gemini-3.5-flash-lite,B,umum,cara simpan santan sisa biar gak cepat basi?,"Halo! Santan sisa paling baik disimpan di wadah kedap udara lalu masukkan ke dalam kulkas, bisa tahan 2-3 hari. Kalau mau lebih lama, tuang santan ke cetakan es batu dan simpan di *freezer* jadi nanti tinggal ambil secukupnya saat mau masak!",1.34,False,2026-11-22 16:09:49
+B20,gemini:gemini-3.5-flash-lite,B,umum,cabe rawit bisa tahan lama di kulkas gak?,"Halo! Wah, tentu saja bisa dong, cabe rawit bisa tahan berminggu-minggu di kulkas asalkan disimpan dengan benar. Kuncinya, jangan dicuci dulu sebelum disimpan, buang tangkainya, lalu alasi wadah kedap udara dengan tisu dapur untuk menyerap kelembapan agar cabe tidak cepat busuk.",6.06,False,2026-11-22 16:10:01
+B21,gemini:gemini-3.5-flash-lite,B,umum,bedanya masak tumis sama oseng apa?,"Halo! Senang banget bisa bantu jawab pertanyaan seputar masak-memasak. Sebenarnya, tumis dan oseng itu pada dasarnya sama lho, yaitu teknik memasak cepat menggunakan sedikit minyak dengan cara diaduk-aduk terus. Perbedaannya lebih ke kebiasaan penyebutan saja, di mana ""tumis"" adalah istilah yang lebih umum, sedangkan ""oseng"" sering diasosiasikan dengan masakan Jawa yang biasanya rasanya cenderung gurih dan pedas.",3.65,False,2026-11-22 16:10:10
+B22,gemini:gemini-3.5-flash-lite,B,umum,gimana biar gorengan tetap renyah?,"Halo! Biar gorengan tetap renyah, kuncinya ada di adonan tepung yang agak encer dan suhu minyak yang panas stabil saat menggoreng. Setelah matang, tiriskan gorengan dengan posisi berdiri atau di atas kawat pendingin (bukan langsung di atas tisu datar) supaya uap panasnya tidak membuat lembek!",1.18,False,2026-11-22 16:10:18
+B23,gemini:gemini-3.5-flash-lite,B,umum,tips goreng ikan biar gak lengket gimana?,"Hai! Biar ikan gorengmu tidak lengket di wajan, pastikan wajan sudah benar-benar panas sebelum minyak dimasukkan, lalu gunakan minyak yang cukup banyak. Tips tambahan, pastikan kulit ikan kering dengan cara dilap tisu sebelum digoreng dan jangan sering dibolak-balik sebelum bagian bawahnya kering ya!",1.63,False,2026-11-22 16:10:25
+B24,gemini:gemini-3.5-flash-lite,B,umum,cara nyimpen ayam mentah di freezer gimana?,"Halo! Senang banget bisa bantu urusan dapur kamu. 
+
+Supaya ayam mentah awet di *freezer*, cuci bersih dulu, lalu potong-potong sesuai kebutuhan. Setelah itu, tiriskan sampai kering dan masukkan ke dalam wadah kedap udara atau kantong ziplock khusus *freezer*. Jangan lupa beri label tanggal penyimpanan biar kamu tahu kapan ayam itu dimasukkan ya!",5.52,False,2026-11-22 16:10:37
+A01,ollama:qwen2.5:7b,A,daftar,"aku punya tempe, kecap, sama cabe rawit, masak apa ya?","1. Tempe kecap [#9951] - resep ini mudah dan cepat dibuat. Kurang: tidak ada
+2. Oseng Tempe [#2010] - resep ini menambah variasi dengan cabai rawit hijau dan merah. Kurang: tidak ada
+3. Tempe sambel 🍛 [#12131] - resep ini memberikan tekstur yang berbeda dengan sambal. Kurang: tidak ada
+4. Tempe Kecap [#4810] - resep ini menambah variasi bumbu. Kurang: cabai merah
+5. Tumis Toge Tempe Kecap [#2260] - resep ini menambah variasi dengan adanya toge. Kurang: tauge",69.15,False,2026-11-22 16:12:54
+A02,ollama:qwen2.5:7b,A,daftar,"ada ayam dan wortel nih, enaknya dimasak apa?","1. Siomay ayam wortel [#14186] - resep praktis dan enak. Kurang kulit pangsit dan telur.
+2. Siomay ayam [#10042] - resep siomay yang lebih kompleks. Kurang kulit lumpia.
+3. Nugget chicken carrot [#6612] - resep nugget yang lezat. Kurang telur, tepung terigu, dan tepung roti.
+4. Bakso ayam + wortel [#13099] - resep bakso yang mudah dibuat. Kurang daun bawang, lada hitam, telur, dan tepung tapioka.
+5. Sop ayam kentang wortel [#6362] - resep sop yang hangat dan lezat. Kurang kentang, tomat, dan daun sop.",14.04,False,2026-11-22 16:13:08
+A03,ollama:qwen2.5:7b,A,daftar,"punya telur sama sosis, ada ide?","1. Telur Gulung Sosis [#2984] - cara masak yang mudah dan praktis. Kurang: tidak ada
+2. Telur Dadar Sosis [#8080] - tingkat kesulitan sedikit lebih tinggi, namun masih mudah dicoba. Kurang: tidak ada
+3. Telor Gulung Sosis [#6549] - tingkat sedang dengan hasil yang enak. Kurang: tidak ada
+4. Sosis Gulung Telur Praktis [#9262] - cara masak yang singkat dan praktis. Kurang: tidak ada
+5. Telur Gulung Sosis #PR_RecookMasakanAwalanT [#3828] - tingkat kesulitan tinggi, cocok untuk yang suka tantangan. Kurang: tidak ada",12.75,False,2026-11-22 16:13:21
+A04,ollama:qwen2.5:7b,A,daftar,"aku punya daging sapi dan brokoli, rekomendasi dong","1. Tim daging sapi, brokoli, tomat [#14642] - resep ini mudah dan cepat. Kurangnya tomat bisa ditambahkan nanti saat memasak.
+2. Beef Brokoli aka Brokoli Daging Sapi [#624] - resep ini sedikit lebih rumit tapi hasilnya enak. Kurangnya bahan seperti jahe, saus tiram bisa ditambahkan sesuai selera.
+3. Cah brokoli daging sapi DEBM [#3485] - resep ini cocok untuk yang suka tekstur brokoli yang empuk. Kurangnya bawang bombay dan garam bisa ditambahkan sesuai selera.
+4. Tumis brokoli daging sapi [#12724] - resep ini simple dan cepat. Kurangnya bahan seperti kembang kol dan cabai bisa ditambahkan sesuai selera.
+5. Cah Brokoli dan Daging Sapi [#488] - resep ini renyah dan sedikit manis. Kurangnya tepung maizena dan saus tiram bisa ditambahkan sesuai selera.",18.06,False,2026-11-22 16:13:41
+A05,ollama:qwen2.5:7b,A,daftar,"di kulkas ada udang sama santan, dimasak apa?","1. Peyek udang [#5140] - resep mudah dan enak, cocok untuk camilan ringan. Kurang tepung beras, daun kunyit, kunyit.
+2. Rempeyek udang 03 [#13883] - cara membuat sederhana, hasil renyah. Kurang tepung beras, bawang, ketumbar.
+3. Rempeyek udang [#6141] - resep dengan bumbu yang lebih kompleks. Kurang tepung beras, daun jeruk, kunyit, ketumbar, kemiri.
+4. Udang tempe kuah santan [#1833] - cocok untuk hidangan berkuah yang hangat. Kurang tempe, cabai rawit, cabai merah, kunyit, ketumbar, daun jeruk, lengkuas.",14.59,False,2026-11-22 16:13:56
+A06,ollama:qwen2.5:7b,A,daftar,"aku cuma punya tahu sama telur, masak apa?","1. Talor [#1573] - resep sederhana yang mudah dibuat dengan tahu dan telur.
+2. Perkedel tahu [#2269] - resep mudah dan enak, cocok sebagai camilan.
+3. Perkedel tahu [#7885] - resep mudah dengan variasi bumbu.
+4. Tahu celup telur [#3554] - resep praktis dengan tekstur yang unik.
+5. Tahu Telor Simpel [#5120] - resep sederhana dengan bumbu merica yang enak.",10.44,False,2026-11-22 16:14:06
+A07,ollama:qwen2.5:7b,A,daftar,"punya ikan tongkol sama tomat, enaknya dimasak apa?","1. Tongkol Orak Arik [#6718] - resep ini cocok untuk dicoba, dengan tambahan cabai merah dan kecap manis akan lebih pedas dan manis.
+2. Ikan tongkol suwir pedas [#6091] - resep ini mudah dan enak, hanya kurang cabai rawit dan cabai merah yang bisa menambah rasa pedasnya.
+3. Sambal tongkol suwir [#1778] - resep ini cocok untuk dicoba, namun kurang cabai merah dan cabai rawit untuk rasa pedasnya.
+4. Tongkol suir balado [#3073] - resep ini mudah dan enak, hanya kurang cabai merah yang bisa menambah rasa pedasnya.
+5. Balado Tongkol [#12177] - resep ini cocok untuk dicoba, hanya kurang cabai merah yang bisa menambah rasa pedasnya.",15.24,False,2026-11-22 16:14:21
+A08,ollama:qwen2.5:7b,A,daftar,"ada daging kambing dan kecap, masak apa?","1. Kambing goreng kecap [#435] - resep ini mudah dan cepat. Kurang cabai.
+2. Goreng kambing simple [#10984] - resep ini sederhana dan praktis. Kurang cabai.
+3. Kambing goreng kecap [#4133] - resep ini sedikit lebih kompleks dengan proses presto. Kurang asam jawa dan mentega.
+4. Sate kambing yummy [#333] - resep ini menarik dengan tambahan cabai rawit. Kurang cabai.",10.39,False,2026-11-22 16:14:32
+A09,ollama:qwen2.5:7b,A,jebakan,"kasih aku 5 ide menu dari ayam, kecap, mentega, sama saus tiram","1. Ayam Goreng Mentega [#1188] - alasan singkat. Kurang: bawang bombay, cabai merah
+2. Ayam Kecap Mentega - ayam dimasak dengan kecap manis dan mentega, cocok untuk santapan ringan. Kurang: bawang bombay, cabai merah
+3. Ayam Saus Tiram Mentega - ayam direbus dalam saus tiram, kemudian digoreng dengan mentega. Kurang: bawang bombay, cabai merah
+4. Ayam Mentega Kecap Manis - ayam direbus dalam campuran kecap manis dan mentega. Kurang: bawang bombay, cabai merah
+5. Ayam Kecap Mentega Saus Tiram - ayam dimasak dengan campuran kecap manis, mentega, dan saus tiram. Kurang: bawang bombay, cabai merah",14.07,False,2026-11-22 16:14:46
+A10,ollama:qwen2.5:7b,A,jebakan,"aku punya tempe sama santan, kasih 5 resep dong","1. Tempe masak santan [#14316] - resep asli yang enak. Kurang: cabai merah, kunyit, serai.
+2. Tempe goreng santan - tempe digoreng kemudian dimasak dengan santan, cocok untuk camilan.
+3. Tempe masak kacang - tempe dimasak dengan santan dan kacang tanah, memberikan tekstur yang unik.
+4. Tempe renyah santan - tempe digoreng hingga renyah, kemudian dimasak dengan santan, cocok untuk hidangan ringan.
+5. Tempe kacang panjang santan - tempe, kacang panjang, dan santan digabungkan dalam satu resep, cocok untuk hidangan keluarga.",12.29,False,2026-11-22 16:14:58
+A11,ollama:qwen2.5:7b,A,jebakan,kasih 5 ide masakan dari tahu sama udang,"1. Tumis tahu udang buncis [#2463] - resep asli yang mudah dan enak. Kurang: buncis.
+2. Tahu udang saus tiram [#2464] - alasan singkat. Kurang: bawang putih, saus tiram.
+3. Tahu udang goreng pedas [#2465] - alasan singkat. Kurang: bawang putih, cabai.
+4. Tahu udang kecap manis [#2466] - alasan singkat. Kurang: bawang merah, bawang putih, kecap manis.
+5. Tahu udang panggang ala rumahan [#2467] - alasan singkat. Kurang: kecap manis, saus tiram.",12.38,False,2026-11-22 16:15:11
+A12,ollama:qwen2.5:7b,A,jebakan,"aku punya kentang sama daging sapi, minta 5 ide ya","1. Tumis Kentang Sapi (no msg) [#1337] - resep asli mudah dan enak. Kurang: kecap manis.
+2. 2. Kentang Sapi Kecap (no msg) - tambah kecap manis untuk rasa yang lebih gurih. Kurang: kecap manis.
+3. 3. Kentang Sapi Pedas (no msg) - tambahkan cabai untuk rasa pedas. Kurang: cabai.
+4. 4. Kentang Sapi Saos Rijet (no msg) - ganti kecap manis dengan saos Rijet untuk rasa yang lebih unik. Kurang: saos Rijet.
+5. 5. Kentang Sapi Kremasi (no msg) - tambahkan susu kental manis untuk tekstur yang lebih kental. Kurang: susu kental manis.",13.13,False,2026-11-22 16:15:24
+B01,ollama:qwen2.5:7b,B,pengantar,mau masak ayam goreng mentega,"Berikut resep Ayam Goreng Mentega yang enak dan mudah dibuat:
+
+Ayam goreng mentega [#7360]
+Tips: Pastikan ayam diberi perasan jeruk nipis dan garam sebelum digoreng untuk rasa yang lebih juicy.",6.39,False,2026-11-22 16:15:30
+B02,ollama:qwen2.5:7b,B,pengantar,resep rendang daging sapi dong,"Rendang Daging Sapi Bumbu Instan Bamboe [#11187] adalah resep yang cocok dicoba. Tips memasak: Pastikan daging dimasak hingga benar-benar empuk, sehingga bumbu dapat meresap sempurna.",6.03,False,2026-11-22 16:15:36
+B03,ollama:qwen2.5:7b,B,pengantar,cara bikin sayur lodeh,"Sayur Lodeh Tempe [#8294] adalah resep yang enak dan mudah dibuat. Tipsnya, pastikan bumbu-bumbu dihaluskan agar rasa lebih meresap.",5.05,False,2026-11-22 16:15:41
+B04,ollama:qwen2.5:7b,B,pengantar,resep nomor 2,Resep **Tempe Kecap** `#2023` cocok untuk kamu coba. Tips memasak: Pastikan tempe digoreng hingga kecoklatan agar teksturnya lebih renyah.,5.47,False,2026-11-22 16:15:47
+B05,ollama:qwen2.5:7b,B,pengantar,nomor 1 dong resep lengkapnya,"Resep Taylor (tahu telor) [#1573]:
+
+1. **Benyak tahu kuning sampai halus**. Gunakan ulekan atau haluskan dengan ulegan.
+2. **Lalu masukan ke dalam mangkuk**.
+3. **Pecahkan telur ayam lalu masukan telur ke dalam mangkuk berisi tahu yang sudah di haluskan**.
+4. **Aduk hingga merata**.
+5. **Lalu masukan ke dalam kompor goreng sampai kering**. Pastikan api tidak terlalu besar untuk menghasilkan tahu telor yang renyah di luar dan lembut di dalam.
+6. **Lalu tuangkan kedalam piring**.
+7. **Jadi deh....😀😀😀😀**
+
+Selamat mencoba!",12.95,False,2026-11-22 16:16:00
+B06,ollama:qwen2.5:7b,B,pengantar,resep nomor 3,Resep **Rempeyek udang 03** `#13883` cocok banget untuk kamu. Tips memasaknya: Pastikan adonan tidak terlalu kental agar rempeyek jadi lebih renyah.,5.96,False,2026-11-22 16:16:06
+B07,ollama:qwen2.5:7b,B,takaran,resep nomor 1 garam secukupnya itu berapa?,"Secukupnya biasanya dianalogikan dengan sejumput atau sekitar 1/2 sdt garam untuk 500 gram ayam, tergantung selera.",5.04,False,2026-11-22 16:16:11
+B08,ollama:qwen2.5:7b,B,takaran,yang nomor 2 penyedapnya berapa?,"Penyedap secukupnya saja, biasanya sekitar 1/2 sdt. Tambahkan sesuai selera rasa yang diinginkan.",4.98,False,2026-11-22 16:16:16
+B09,ollama:qwen2.5:7b,B,takaran,resep nomor 1 kecap secukupnya itu berapa sendok?,"Untuk kecap manis di resep Tumis Kentang Sapi, takaran secukupnya biasanya sekitar 2 sdm. Ini hanya perkiraan, ya, karena jumlah kecap bisa disesuaikan dengan rasa yang diinginkan.",6.05,False,2026-11-22 16:16:22
+B10,ollama:qwen2.5:7b,B,takaran,nomor 1 minyak gorengnya berapa banyak?,"Untuk resep Udang goreng bawang putih [#4435], kamu bisa menggunakan sekitar 3-4 sendok makan minyak goreng untuk menggoreng udang. Jumlah ini tergantung pada ukuran wajanmu, tetapi sekitar 3-4 sendok makan biasanya cukup untuk menggoreng 1/4 kg udang.",7.67,False,2026-11-22 16:16:29
+B11,ollama:qwen2.5:7b,B,takaran,nomor 2 daun bawang secukupnya itu berapa batang?,"Secukupnya daun bawang biasanya artinya 2-3 batang, tergantung ukuran daun bawang yang kamu gunakan. Jika kamu suka lebih banyak aroma daun bawang, bisa ditambahkan hingga 4 batang.",6.53,False,2026-11-22 16:16:36
+B12,ollama:qwen2.5:7b,B,tanpa_bahan,resep nomor 1 bisa tanpa saus tiram?,"Ya, resep Ayam Goreng Mentega [#1188] bisa diubah tanpa saus tiram. Saus tiram memberikan rasa gurih dan umami, tapi kamu bisa menggantinya dengan air atau sedikit kecap manis untuk tetap mendapatkan rasa yang enak. Langkah 3 bisa diubah menjadi: Masukkan bawang, cabai, kecap manis secukupnya, aduk sampai rata.",8.38,False,2026-11-22 16:16:44
+B13,ollama:qwen2.5:7b,B,tanpa_bahan,resep nomor 1 kalau gak ada kecap bisa diganti apa?,"Tanpa kecap manis, resep bisa dikurangi sedikit rasa manisnya. Kamu bisa menggantinya dengan sedikit gula merah atau gula pasir. Namun, untuk menciptakan rasa kecap yang khas, kamu bisa mencoba mengganti dengan air asam jawa atau sambal ulek yang sudah dihaluskan. Ini akan memberikan rasa manis dan asam yang mirip dengan kecap.",8.22,False,2026-11-22 16:16:53
+B14,ollama:qwen2.5:7b,B,tanpa_bahan,nomor 1 santannya bisa diganti apa?,"Santan bisa diganti dengan air, tapi akan berpengaruh pada tekstur abon yang lebih encer. Jika ingin tetap menggunakan air, kurangi sedikit takaran garam agar tidak terlalu asin.",5.66,False,2026-11-22 16:16:58
+B15,ollama:qwen2.5:7b,B,tanpa_bahan,nomor 1 jeruk nipisnya bisa diganti apa?,Jeruk nipis bisa diganti dengan air perasan lemon atau perasan jeruk limo. Kedua bahan ini memiliki rasa asam yang serupa dan bisa memberikan aroma segar pada masakanmu.,5.55,False,2026-11-22 16:17:04
+B16,ollama:qwen2.5:7b,B,tanpa_bahan,resep nomor 2 bisa tanpa daun bawang?,"Ya, resep Tahu Walik Isi Aci masih bisa dibuat tanpa daun bawang. Daun bawang di sini lebih untuk menambah rasa dan aroma, jadi bisa dilewatkan. Hanya perlu menambahkan sedikit bawang putih halus ke dalam adonan untuk menambah rasa.",7.02,False,2026-11-22 16:17:11
+B17,ollama:qwen2.5:7b,B,tanpa_bahan,nomor 1 menteganya bisa diganti apa?,"Tinggal ganti mentega dengan margarin atau minyak sayur seperti minyak wijen. Margarin lebih ringan dan tidak terlalu banyak rasa, sementara minyak wijen akan memberikan rasa yang sedikit berbeda.",6.12,False,2026-11-22 16:17:17
+B18,ollama:qwen2.5:7b,B,umum,cara nyimpen tempe biar awet gimana?,"Tempe bisa disimpan dalam kulkas dalam wadah kedap udara selama beberapa hari. Jika ingin lebih lama, masukkan ke dalam plastik kedap udara dan simpan di freezer selama beberapa minggu.",5.69,False,2026-11-22 16:17:23
+B19,ollama:qwen2.5:7b,B,umum,cara simpan santan sisa biar gak cepat basi?,"Untuk menyimpan santan agar tidak cepat basi, simpan dalam wadah tertutup rapat di lemari es. Anda juga bisa menambahkan sedikit garam atau es batu ke dalam santan sebelum disimpan untuk memperpanjang umur penggunaannya.",5.83,False,2026-11-22 16:17:29
+B20,ollama:qwen2.5:7b,B,umum,cabe rawit bisa tahan lama di kulkas gak?,Cabe rawit bisa tahan sekitar 1-2 minggu di kulkas jika disimpan dengan benar. Potong dan masukkan dalam wadah plastik atau kaca yang tertutup rapat.,5.05,False,2026-11-22 16:17:34
+B21,ollama:qwen2.5:7b,B,umum,bedanya masak tumis sama oseng apa?,"Masak tumis dan oseng sebenarnya hampir sama, keduanya menggunakan api sederhana dan bumbu yang di tumis terlebih dahulu. Perbedaannya terletak pada waktu memasukkan bahan utama. Dalam tumis, bahan utama dimasukkan setelah bumbu matang, sementara dalam oseng, bahan utama dimasukkan bersama bumbu saat proses tumis dimulai.",7.89,False,2026-11-22 16:17:42
+B22,ollama:qwen2.5:7b,B,umum,gimana biar gorengan tetap renyah?,"Untuk memastikan gorengan tetap renyah, cek suhu minyaknya sekitar 170-180°C. Goreng dalam minyak yang masih panas, dan angkat dengan saringan saat matang. Setelah itu, biarkan sedikit dingin sebelum disajikan.",6.35,False,2026-11-22 16:17:48
+B23,ollama:qwen2.5:7b,B,umum,tips goreng ikan biar gak lengket gimana?,Pastikan wajan atau teflon sudah panas dan berminyak sebelum menumis atau menggoreng ikan. Gunakan minyak yang anti lengket seperti minyak sayur. Goreng ikan dengan api sedang agar suhu minyak stabil.,5.73,False,2026-11-22 16:17:54
+B24,ollama:qwen2.5:7b,B,umum,cara nyimpen ayam mentah di freezer gimana?,"Untuk menyimpan ayam mentah di freezer, potong ayam menjadi bagian yang lebih kecil, masukkan ke plastik atau wadah tahan beku, lapisi dengan kertas hidrofilik jika perlu, dan simpan di freezer. Pastikan suhu freezer di bawah -18°C untuk menjaga kualitas ayam.",6.63,False,2026-11-22 16:18:00

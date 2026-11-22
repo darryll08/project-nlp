@@ -1,0 +1,211 @@
+query_id,query,sistem,peringkat,id
+M01,"aku cuma punya tempe saja, ada ide?",TF-IDF,1,5666
+M01,"aku cuma punya tempe saja, ada ide?",TF-IDF,2,9951
+M01,"aku cuma punya tempe saja, ada ide?",TF-IDF,3,4548
+M01,"aku cuma punya tempe saja, ada ide?",TF-IDF,4,14198
+M01,"aku cuma punya tempe saja, ada ide?",TF-IDF,5,5561
+M01,"aku cuma punya tempe saja, ada ide?",BM25,1,7838
+M01,"aku cuma punya tempe saja, ada ide?",BM25,2,13991
+M01,"aku cuma punya tempe saja, ada ide?",BM25,3,12605
+M01,"aku cuma punya tempe saja, ada ide?",BM25,4,1132
+M01,"aku cuma punya tempe saja, ada ide?",BM25,5,5302
+M01,"aku cuma punya tempe saja, ada ide?",Embedding,1,7448
+M01,"aku cuma punya tempe saja, ada ide?",Embedding,2,9484
+M01,"aku cuma punya tempe saja, ada ide?",Embedding,3,14623
+M01,"aku cuma punya tempe saja, ada ide?",Embedding,4,8015
+M01,"aku cuma punya tempe saja, ada ide?",Embedding,5,14097
+M01,"aku cuma punya tempe saja, ada ide?",BM25+Embedding,1,4102
+M01,"aku cuma punya tempe saja, ada ide?",BM25+Embedding,2,6757
+M01,"aku cuma punya tempe saja, ada ide?",BM25+Embedding,3,7448
+M01,"aku cuma punya tempe saja, ada ide?",BM25+Embedding,4,9775
+M01,"aku cuma punya tempe saja, ada ide?",BM25+Embedding,5,14097
+M01,"aku cuma punya tempe saja, ada ide?",BM25 bahan saja,1,7838
+M01,"aku cuma punya tempe saja, ada ide?",BM25 bahan saja,2,13991
+M01,"aku cuma punya tempe saja, ada ide?",BM25 bahan saja,3,12605
+M01,"aku cuma punya tempe saja, ada ide?",BM25 bahan saja,4,1132
+M01,"aku cuma punya tempe saja, ada ide?",BM25 bahan saja,5,5302
+M01,"aku cuma punya tempe saja, ada ide?",Coverage,1,9775
+M01,"aku cuma punya tempe saja, ada ide?",Coverage,2,8480
+M01,"aku cuma punya tempe saja, ada ide?",Coverage,3,7838
+M01,"aku cuma punya tempe saja, ada ide?",Coverage,4,12605
+M01,"aku cuma punya tempe saja, ada ide?",Coverage,5,1132
+M01,"aku cuma punya tempe saja, ada ide?",Chatbot,1,9775
+M01,"aku cuma punya tempe saja, ada ide?",Chatbot,2,8480
+M01,"aku cuma punya tempe saja, ada ide?",Chatbot,3,9299
+M01,"aku cuma punya tempe saja, ada ide?",Chatbot,4,12226
+M01,"aku cuma punya tempe saja, ada ide?",Chatbot,5,1696
+M02,"aku cuma punya telur dan kecap, ada ide?",TF-IDF,1,2049
+M02,"aku cuma punya telur dan kecap, ada ide?",TF-IDF,2,10935
+M02,"aku cuma punya telur dan kecap, ada ide?",TF-IDF,3,210
+M02,"aku cuma punya telur dan kecap, ada ide?",TF-IDF,4,12406
+M02,"aku cuma punya telur dan kecap, ada ide?",TF-IDF,5,10341
+M02,"aku cuma punya telur dan kecap, ada ide?",BM25,1,12406
+M02,"aku cuma punya telur dan kecap, ada ide?",BM25,2,14905
+M02,"aku cuma punya telur dan kecap, ada ide?",BM25,3,10935
+M02,"aku cuma punya telur dan kecap, ada ide?",BM25,4,4844
+M02,"aku cuma punya telur dan kecap, ada ide?",BM25,5,2049
+M02,"aku cuma punya telur dan kecap, ada ide?",Embedding,1,14786
+M02,"aku cuma punya telur dan kecap, ada ide?",Embedding,2,3134
+M02,"aku cuma punya telur dan kecap, ada ide?",Embedding,3,3569
+M02,"aku cuma punya telur dan kecap, ada ide?",Embedding,4,10031
+M02,"aku cuma punya telur dan kecap, ada ide?",Embedding,5,2869
+M02,"aku cuma punya telur dan kecap, ada ide?",BM25+Embedding,1,10031
+M02,"aku cuma punya telur dan kecap, ada ide?",BM25+Embedding,2,14905
+M02,"aku cuma punya telur dan kecap, ada ide?",BM25+Embedding,3,12406
+M02,"aku cuma punya telur dan kecap, ada ide?",BM25+Embedding,4,9447
+M02,"aku cuma punya telur dan kecap, ada ide?",BM25+Embedding,5,4844
+M02,"aku cuma punya telur dan kecap, ada ide?",BM25 bahan saja,1,12406
+M02,"aku cuma punya telur dan kecap, ada ide?",BM25 bahan saja,2,14905
+M02,"aku cuma punya telur dan kecap, ada ide?",BM25 bahan saja,3,10935
+M02,"aku cuma punya telur dan kecap, ada ide?",BM25 bahan saja,4,4844
+M02,"aku cuma punya telur dan kecap, ada ide?",BM25 bahan saja,5,2049
+M02,"aku cuma punya telur dan kecap, ada ide?",Coverage,1,12406
+M02,"aku cuma punya telur dan kecap, ada ide?",Coverage,2,4844
+M02,"aku cuma punya telur dan kecap, ada ide?",Coverage,3,14905
+M02,"aku cuma punya telur dan kecap, ada ide?",Coverage,4,14737
+M02,"aku cuma punya telur dan kecap, ada ide?",Coverage,5,9447
+M02,"aku cuma punya telur dan kecap, ada ide?",Chatbot,1,12406
+M02,"aku cuma punya telur dan kecap, ada ide?",Chatbot,2,4844
+M02,"aku cuma punya telur dan kecap, ada ide?",Chatbot,3,14737
+M02,"aku cuma punya telur dan kecap, ada ide?",Chatbot,4,9447
+M02,"aku cuma punya telur dan kecap, ada ide?",Chatbot,5,14905
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",TF-IDF,1,14448
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",TF-IDF,2,2083
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",TF-IDF,3,11389
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",TF-IDF,4,6195
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",TF-IDF,5,9986
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",BM25,1,14448
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",BM25,2,13421
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",BM25,3,10592
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",BM25,4,9986
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",BM25,5,804
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",Embedding,1,3435
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",Embedding,2,4710
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",Embedding,3,14422
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",Embedding,4,11518
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",Embedding,5,1872
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",BM25+Embedding,1,14422
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",BM25+Embedding,2,11522
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",BM25+Embedding,3,11128
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",BM25+Embedding,4,14916
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",BM25+Embedding,5,14448
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",BM25 bahan saja,1,10592
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",BM25 bahan saja,2,804
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",BM25 bahan saja,3,2083
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",BM25 bahan saja,4,11522
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",BM25 bahan saja,5,11145
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",Coverage,1,804
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",Coverage,2,10592
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",Coverage,3,11145
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",Coverage,4,11389
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",Coverage,5,13228
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",Chatbot,1,804
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",Chatbot,2,10592
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",Chatbot,3,11145
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",Chatbot,4,11389
+M04,"aku ada sisa sayur kol udah lama, bisa jadi apa?",Chatbot,5,13228
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",TF-IDF,1,5415
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",TF-IDF,2,14639
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",TF-IDF,3,2970
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",TF-IDF,4,7702
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",TF-IDF,5,8019
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",BM25,1,5415
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",BM25,2,11756
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",BM25,3,14639
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",BM25,4,2970
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",BM25,5,12845
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",Embedding,1,3569
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",Embedding,2,12169
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",Embedding,3,6422
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",Embedding,4,11154
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",Embedding,5,2869
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",BM25+Embedding,1,5415
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",BM25+Embedding,2,3569
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",BM25+Embedding,3,11756
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",BM25+Embedding,4,12169
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",BM25+Embedding,5,14639
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",BM25 bahan saja,1,5415
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",BM25 bahan saja,2,12845
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",BM25 bahan saja,3,5141
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",BM25 bahan saja,4,7817
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",BM25 bahan saja,5,6576
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",Coverage,1,5415
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",Coverage,2,12845
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",Coverage,3,5141
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",Coverage,4,7702
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",Coverage,5,3864
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",Chatbot,1,5415
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",Chatbot,2,12845
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",Chatbot,3,5141
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",Chatbot,4,7702
+M05,"aku ada ayam dan kangkung dan tidak mau pedas, ada ide?",Chatbot,5,3864
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",TF-IDF,1,2548
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",TF-IDF,2,1188
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",TF-IDF,3,11978
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",TF-IDF,4,7360
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",TF-IDF,5,10844
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",BM25,1,7360
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",BM25,2,1188
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",BM25,3,6283
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",BM25,4,2548
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",BM25,5,2891
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",Embedding,1,7349
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",Embedding,2,3569
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",Embedding,3,12286
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",Embedding,4,7360
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",Embedding,5,11978
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",BM25+Embedding,1,7360
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",BM25+Embedding,2,11978
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",BM25+Embedding,3,9207
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",BM25+Embedding,4,6283
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",BM25+Embedding,5,2891
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",BM25 bahan saja,1,13210
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",BM25 bahan saja,2,5297
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",BM25 bahan saja,3,9670
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",BM25 bahan saja,4,8976
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",BM25 bahan saja,5,1028
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",Coverage,1,13210
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",Coverage,2,9670
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",Coverage,3,5297
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",Coverage,4,5130
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",Coverage,5,8976
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",Chatbot,1,13210
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",Chatbot,2,9670
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",Chatbot,3,5297
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",Chatbot,4,5130
+M06,"aku mau masak ayam kecap mentega, tapi aku tidak ada mentega nya, gimana?",Chatbot,5,8976
+M07,"aku mau ayam cbe gram, apa resepnya?",TF-IDF,1,8823
+M07,"aku mau ayam cbe gram, apa resepnya?",TF-IDF,2,13210
+M07,"aku mau ayam cbe gram, apa resepnya?",TF-IDF,3,345
+M07,"aku mau ayam cbe gram, apa resepnya?",TF-IDF,4,5297
+M07,"aku mau ayam cbe gram, apa resepnya?",TF-IDF,5,5130
+M07,"aku mau ayam cbe gram, apa resepnya?",BM25,1,8823
+M07,"aku mau ayam cbe gram, apa resepnya?",BM25,2,14016
+M07,"aku mau ayam cbe gram, apa resepnya?",BM25,3,2484
+M07,"aku mau ayam cbe gram, apa resepnya?",BM25,4,4565
+M07,"aku mau ayam cbe gram, apa resepnya?",BM25,5,14840
+M07,"aku mau ayam cbe gram, apa resepnya?",Embedding,1,13213
+M07,"aku mau ayam cbe gram, apa resepnya?",Embedding,2,12091
+M07,"aku mau ayam cbe gram, apa resepnya?",Embedding,3,8467
+M07,"aku mau ayam cbe gram, apa resepnya?",Embedding,4,6191
+M07,"aku mau ayam cbe gram, apa resepnya?",Embedding,5,11614
+M07,"aku mau ayam cbe gram, apa resepnya?",BM25+Embedding,1,288
+M07,"aku mau ayam cbe gram, apa resepnya?",BM25+Embedding,2,9798
+M07,"aku mau ayam cbe gram, apa resepnya?",BM25+Embedding,3,14539
+M07,"aku mau ayam cbe gram, apa resepnya?",BM25+Embedding,4,8662
+M07,"aku mau ayam cbe gram, apa resepnya?",BM25+Embedding,5,7627
+M07,"aku mau ayam cbe gram, apa resepnya?",BM25 bahan saja,1,14016
+M07,"aku mau ayam cbe gram, apa resepnya?",BM25 bahan saja,2,2484
+M07,"aku mau ayam cbe gram, apa resepnya?",BM25 bahan saja,3,4565
+M07,"aku mau ayam cbe gram, apa resepnya?",BM25 bahan saja,4,14840
+M07,"aku mau ayam cbe gram, apa resepnya?",BM25 bahan saja,5,1575
+M07,"aku mau ayam cbe gram, apa resepnya?",Coverage,1,14016
+M07,"aku mau ayam cbe gram, apa resepnya?",Coverage,2,2484
+M07,"aku mau ayam cbe gram, apa resepnya?",Coverage,3,4565
+M07,"aku mau ayam cbe gram, apa resepnya?",Coverage,4,3976
+M07,"aku mau ayam cbe gram, apa resepnya?",Coverage,5,288
+M07,"aku mau ayam cbe gram, apa resepnya?",Chatbot,1,14016
+M07,"aku mau ayam cbe gram, apa resepnya?",Chatbot,2,2484
+M07,"aku mau ayam cbe gram, apa resepnya?",Chatbot,3,4565
+M07,"aku mau ayam cbe gram, apa resepnya?",Chatbot,4,14840
+M07,"aku mau ayam cbe gram, apa resepnya?",Chatbot,5,5851

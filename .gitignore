@@ -1,0 +1,28 @@
+# Rahasia (API key)
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Berkas sementara Office dan sistem
+~$*
+Thumbs.db
+.DS_Store
+*.bak
+*.bak.csv
+
+# Besar dan bisa dibuat ulang
+data/index/
+data/raw/
+
+# Memuat nama penilai
+data/eval/nilai_puas.csv
+
+# Catatan kerja internal
+docs/laporan_tahapan.md
