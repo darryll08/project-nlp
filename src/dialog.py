@@ -177,8 +177,8 @@ POLA_TERIMA_KASIH = r"\b(terima kasih|makasih|thanks|thank you|thx|mantap|oke ma
 POLA_NAMA_MASAKAN = (r"\b(resep|resepnya|mau masak|mau bikin|mau buat|pengen masak|pengen bikin|pengen makan|"
                      r"ingin masak|ingin bikin|cara masak|cara bikin|cara buat|cara membuat|gimana bikin)\b")
 # Pengguna menyebut bahan yang DIA PUNYA ("aku punya tempe", "di kulkas ada ayam", "tinggal telur")
-POLA_PUNYA = (r"\b(punya|tinggal|cuma|cuman|hanya|sisa|stok|di kulkas|di rumah|doang|pakai|bahannya|dari bahan)\b|"
-              r"\bada\b(?! (resep\w*|ide|menu|yang|lagi|tidak|gak|ga|nggak|pilihan))")
+POLA_PUNYA = (r"\b(punya|tinggal|cuma|cuman|hanya|sisa|stok|di kulkas|di rumah|doang|(?<!tidak )pakai|bahannya|dari bahan)\b|"
+              r"(?<!tidak )\bada\b(?! (resep\w*|ide|menu|yang|lagi|tidak|gak|ga|nggak|pilihan))")
 # Minta rekomendasi lagi ("kasih ide lagi", "ada lagi?", "yang lain")
 POLA_LAGI = (r"\b(yang lain|lainnya|ada lagi|selain itu|opsi lain|pilihan lain|lagi dong|kasih lagi|"
              r"(ide|resep|menu|pilihan|opsi|rekomendasi) lagi|lagi (ide|resep|menu)|ganti (resep|menu|ide)|"
@@ -255,5 +255,13 @@ def kata_masakan(teks: str) -> list[str]:
     """Kata-kata nama masakan dari kalimat, untuk dicocokkan dengan judul resep."""
     buang = {"aku", "saya", "mau", "masak", "bikin", "buat", "resep", "resepnya", "ada", "tidak", "tolong", "kasih",
              "dong", "ya", "nih", "pengen", "ingin", "cara", "membuat", "gimana", "yang", "enak", "apa", "minta", "coba", "cepat", "cepet", "murah", "hemat", "simpel",
-             "simple", "gampang", "mudah", "praktis", "ide", "menu", "makanan", "masakan", "kira", "akhir", "bulan"}
-    return [w for w in _token(teks) if w not in buang and len(w) > 2]
+             "simple", "gampang", "mudah", "praktis", "ide", "menu", "makanan", "masakan", "kira", "akhir", "bulan",
+             "kalau", "kalo", "tapi", "apakah", "bisa", "boleh", "sih", "deh", "kok"}
+    tokens = _token(teks)
+    # "mau masak oseng tempe tapi ga pake saus tiram": bagian setelah negasi adalah bahan yang dihindari, bukan nama masakan
+    for i, w in enumerate(tokens):
+        if w in ("tanpa", "alergi", "kecuali") or (w == "tidak" and i + 1 < len(tokens)
+                                                   and tokens[i + 1] in ("pakai", "ada", "punya", "usah", "mau", "suka")):
+            tokens = tokens[:i]
+            break
+    return [w for w in tokens if w not in buang and len(w) > 2]

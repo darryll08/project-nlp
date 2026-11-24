@@ -317,7 +317,15 @@ class Sesi:
 
         # 5. Pengguna menyebut nama masakan -> resep lengkap + pilihan lain (tanpa "bahan kurang")
         if nama_masakan and dialog.kata_masakan(pesan):
-            self.mode, self.kata_judul, self.dihindari = "judul", dialog.kata_masakan(pesan), dihindari
+            self.mode, self.kata_judul = "judul", dialog.kata_masakan(pesan)
+            # "mau masak oseng tempe tapi ga pake saus tiram, bisa?": cari resep masakan itu dulu, lalu jawab soal bahannya
+            if dihindari and not self.alergi & set(dihindari) and re.search(r"\b(bisa|apakah|boleh|gimana|bagaimana|gapapa)\b", t):
+                self.dihindari = []
+                hasil = self._cari_judul(k)
+                if hasil:
+                    self._catat([h["id"] for h in hasil])
+                    return self._tanpa_di_resep(info, hasil[0]["id"], dihindari, dimiliki, k)
+            self.dihindari = dihindari
             return self._daftar_judul(info, k)
 
         # 6. Pengguna menyebut bahan yang dia punya
