@@ -24,5 +24,21 @@ data/raw/
 # Memuat nama penilai
 data/eval/nilai_puas.csv
 
-# Catatan kerja internal
+# Berkas lokal lain
 docs/laporan_tahapan.md
+
+# Berkas lokal
+docs/
+PANDUAN_UAS.md
+presentasi/
+data/referensi/
+scripts/buat_paper.py
+scripts/buat_lampiran.py
+scripts/buat_diagram.py
+scripts/buat_lembar_cek.py
+scripts/buat_lembar_penting.py
+scripts/buat_html_cek_query.py
+scripts/buat_html_cek_relevan.py
+scripts/terapkan_lembar_cek.py
+scripts/saran_relevan.py
+scripts/verifikasi_llm.py

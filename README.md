@@ -45,7 +45,7 @@ BM25 (14.942 resep) → saring preferensi dan alergi → re-rank
 validasi → jawaban
 ```
 
-Daftar resep tidak ditulis LLM karena model lokal terbukti kadang mengarang resep. Penjelasan lengkapnya ada di [laporan bagian 10](docs/laporan_bersih.md).
+Daftar resep tidak ditulis LLM karena model lokal terbukti kadang mengarang resep.
 
 ## Cara menjalankan
 
@@ -170,9 +170,7 @@ Normalisasi nama bahan menaikkan MRR secara signifikan pada ketiga metode (Wilco
 | gemma3:4b | 25/36 | 16/24 | 4,9 detik |
 | qwen2.5:7b | 21/36 | 15/24 | 6,8 detik |
 
-**Uji kepuasan manusia** (6 pertanyaan, 109 resep, 1 penilai): chatbot memperoleh nDCG@5 tertinggi (0,588), tetapi perbedaannya belum signifikan (Friedman, p = 0,172).
-
-Rincian, batas, dan cara ukur ada di [docs/laporan_bersih.md](docs/laporan_bersih.md) dan [docs/lampiran.docx](docs/lampiran.docx).
+**Uji pendahuluan oleh anggota kelompok** (6 pertanyaan, 109 resep, 1 penilai): chatbot memperoleh nDCG@5 tertinggi (0,588), tetapi perbedaannya belum signifikan (Friedman, p = 0,172).
 
 ## Struktur folder
 
@@ -195,14 +193,12 @@ src/
   llm.py                Ollama, Gemini, Claude
   banding.py            perbandingan LLM
 notebooks/              01 EDA sampai 08 evaluasi re-rank
-scripts/                persiapan data, lembar penilaian, lampiran
+scripts/                unduh dan persiapan data, uji manual, hitung batas
 data/
   processed/            data resep bersih
   kamus_bahan.csv       kamus normalisasi (481 entri)
   pengganti_bahan*      bahan pengganti dan sumbernya
   eval/                 data uji dan hasil evaluasi
-docs/                   laporan, lampiran, latar belakang, gambar
-presentasi/             slide
 ```
 
 Data mentah dan cache embedding tidak disertakan. Untuk menjalankan ulang eksperimen:
