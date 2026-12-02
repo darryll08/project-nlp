@@ -136,6 +136,33 @@ class Sesi:
         self.riwayat: list[dict] = []
         self.pref = dialog.preferensi("")
 
+    # ------------------------------------------------------------ simpan/muat (server tanpa state, mis. Vercel)
+    DISIMPAN = ("bahan", "dihindari", "alergi", "mode", "kata_judul", "resep_terakhir", "ditampilkan",
+                "resep_dibahas", "riwayat", "pref")
+
+    def ke_dict(self) -> dict:
+        d = {k: getattr(self, k) for k in self.DISIMPAN}
+        d["alergi"] = sorted(self.alergi)
+        d["riwayat"] = self.riwayat[-6:]  # hanya 6 pesan terakhir yang dikirim ke LLM
+        d["resep_terakhir"] = [int(i) for i in self.resep_terakhir]
+        d["ditampilkan"] = [int(i) for i in self.ditampilkan]
+        d["resep_dibahas"] = None if self.resep_dibahas is None else int(self.resep_dibahas)
+        return d
+
+    def dari_dict(self, d: dict) -> "Sesi":
+        """Data datang dari klien: id resep yang tidak ada dibuang supaya tidak KeyError."""
+        ada = self.bot.resep.index
+        for k in self.DISIMPAN:
+            if k in d and d[k] is not None:
+                setattr(self, k, d[k])
+        self.alergi = set(self.alergi)
+        self.resep_terakhir = [int(i) for i in self.resep_terakhir if i in ada]
+        self.ditampilkan = [int(i) for i in self.ditampilkan if i in ada]
+        if self.resep_dibahas not in ada:
+            self.resep_dibahas = None
+        self.pref = dialog.preferensi("") | (self.pref if isinstance(self.pref, dict) else {})
+        return self
+
     # ------------------------------------------------------------ pencarian
     def _cari_bahan(self, k: int, kecuali: set[int] = frozenset()) -> list[dict]:
         b = self.bot
@@ -627,8 +654,11 @@ class Sesi:
                 potongan.append(info["awalan"] + "\n\n")
                 yield potongan[-1]
             if info.get("resep_md"):  # pembuka dicek dulu sebelum ditampilkan
-                asli = "".join(llm.generate_stream(prompt.SYSTEM, self._pesan_llm(info)))
-                aman = self._pembuka_aman(asli, self.resep_dibahas)
+                try:
+                    asli = "".join(llm.generate_stream(prompt.SYSTEM, self._pesan_llm(info)))
+                    aman = self._pembuka_aman(asli, self.resep_dibahas)
+                except Exception:  # LLM mati: resep lengkap dari kode tetap ditampilkan
+                    asli, aman = "", "Ini resep lengkapnya."
                 info["pembuka_diganti"] = aman != asli
                 potongan.append(aman)
                 yield aman

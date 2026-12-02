@@ -113,6 +113,21 @@ python -m streamlit run app.py
 
 Buka `http://localhost:8501`. Pertama kali dibuka, aplikasi memuat data resep dan model sehingga perlu menunggu sebentar.
 
+## Versi website (demo Vercel)
+
+Selain Streamlit, ada versi website: `public/` (HTML/CSS/JS tanpa build, mengikuti desain Figma v2) dan `api/index.py` (FastAPI yang membungkus `Chatbot`). Server tidak menyimpan percakapan; status sesi disimpan di browser dan dikirim setiap pesan.
+
+Jalankan lokal:
+
+```bash
+pip install -r api/requirements.txt uvicorn
+uvicorn api.index:app --port 8000     # buka http://localhost:8000
+```
+
+Deploy ke Vercel: impor repo, biarkan Framework Preset "Other", lalu isi Environment Variables `LLM_PROVIDER=gemini` dan `GEMINI_API_KEY=...`. Pengaturan fungsi dan file data ada di `vercel.json`. Tanpa kunci LLM, daftar resep, katalog, dan resep lengkap tetap jalan; hanya jawaban bebas yang tidak tersedia.
+
+Catatan: versi website memakai Gemini (Google), bukan gemma3:4b lokal seperti aplikasi utama, jadi pesan pengguna dikirim ke Google. Halaman menampilkan pemberitahuan ini. Website hanya demo akademik.
+
 ## Cara memakai aplikasi
 
 | Mau apa | Contoh pesan |

@@ -1,0 +1,133 @@
+"""API website Asisten Dapur (FastAPI). Dipakai Vercel (api/index.py) dan lokal:
+
+    uvicorn api.index:app --reload        -> http://localhost:8000
+
+Server tidak menyimpan percakapan: status sesi dikirim klien setiap pesan (POST /api/chat) dan dikembalikan lagi.
+"""
+import sys
+from functools import lru_cache
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from src import llm, prompt  # noqa: E402
+from src.chatbot import Chatbot  # noqa: E402
+
+app = FastAPI(title="Asisten Dapur")
+
+
+@lru_cache(maxsize=1)
+def bot() -> Chatbot:
+    return Chatbot()  # ±beberapa detik saat cold start: baca CSV + bangun BM25
+
+
+def _angka(x, bawaan=0):
+    try:
+        return int(x)
+    except (TypeError, ValueError):
+        return bawaan
+
+
+def ringkas(rid: int) -> dict:
+    b = bot()
+    r, f = b.resep.loc[rid], b.fitur.loc[rid] if rid in b.fitur.index else {}
+    teks = lambda k: "" if str(f.get(k, "")) == "nan" else str(f.get(k, "") or "")  # noqa: E731
+    return {"id": int(rid), "judul": str(r["judul"]).strip(), "kategori": teks("kategori"),
+            "kesulitan": teks("kesulitan"), "metode": teks("metode").replace(";", ","),
+            "n_bahan": _angka(f.get("n_bahan_norm")), "n_langkah": _angka(f.get("n_langkah")),
+            "pedas": _angka(f.get("skor_pedas"))}
+
+
+class Pesan(BaseModel):
+    pesan: str = Field(min_length=1, max_length=500)
+    sesi: dict = {}
+
+
+@app.get("/api/info")
+def info():
+    b = bot()
+    aktif, nama = llm.status()
+    kategori = b.fitur["kategori"].fillna("").str.split(r"\s*;\s*").explode().value_counts()
+    return {"llm_aktif": aktif, "llm": nama, "jumlah_resep": len(b.resep),
+            "kategori": {k: int(v) for k, v in kategori.items() if k}}
+
+
+@app.post("/api/chat")
+def chat(p: Pesan):
+    sesi = bot().sesi_baru().dari_dict(p.sesi)
+    try:
+        hasil = sesi.jawab(p.pesan.strip())
+        teks = hasil["jawaban"]
+    except Exception as e:  # LLM mati / kuota habis: daftar resep tetap jalan, hanya jawaban bebas yang gagal
+        print("chat error:", repr(e))
+        return {"teks": "Maaf, asisten sedang tidak bisa menjawab pertanyaan ini (layanan LLM tidak tersedia). "
+                        "Coba sebutkan bahan yang kamu punya untuk mendapat daftar resep.",
+                "kartu": [], "resep_dibuka": None, "sesi": p.sesi, "galat": True}
+    kartu = []
+    if hasil.get("kartu"):
+        teks = teks.replace(hasil["kartu"], "").rstrip()
+        nomor = {rid: n for n, rid in enumerate(sesi.resep_terakhir, 1)}
+        for h in hasil.get("hasil", []):
+            k = ringkas(h["id"]) | {"nomor": nomor.get(h["id"]), "kelompok": h.get("kelompok"),
+                                    "kelompok_judul": prompt.JUDUL_KELOMPOK.get(h.get("kelompok", 0), "")}
+            if sesi.mode == "bahan":
+                k |= {"kurang": h.get("kurang", []), "tidak_dipakai": h.get("tidak_dipakai", []),
+                      "pelengkap": h.get("pelengkap", [])}
+            kartu.append(k)
+    return {"teks": teks, "kartu": kartu, "mode": sesi.mode,
+            "resep_dibuka": sesi.resep_dibahas if hasil.get("resep_md") else None,
+            "sesi": sesi.ke_dict()}
+
+
+@app.get("/api/resep")
+def daftar(q: str = "", kategori: str = "", kesulitan: str = "", bahan: str = "", mulai: int = 0, n: int = 24):
+    b = bot()
+    n = max(1, min(n, 60))
+    punya = [x.strip().lower() for x in bahan.split(",") if x.strip()]
+    if q.strip() or punya:
+        ids = [i for i, _ in b.retriever.search(" ".join([q] + punya), 400)]
+    else:
+        ids = b.resep.index.tolist()
+    f = b.fitur.reindex(ids)
+    if kategori:
+        f = f[f["kategori"].fillna("").str.contains(kategori, regex=False)]
+    if kesulitan:
+        f = f[f["kesulitan"] == kesulitan]
+    ids = f.index.tolist()
+    cocok = {}
+    if punya:  # "Cocokkan dengan bahanku": urutkan dari yang paling sedikit kurang bahannya
+        for i in ids:
+            semua = b.bahan_semua(i)
+            cocok[i] = sum(x in semua for x in punya)
+        ids.sort(key=lambda i: (-cocok[i], len(b.bahan_norm[i])))
+    items = [ringkas(i) | ({"cocok": cocok[i], "dari": len(punya)} if punya else {}) for i in ids[mulai:mulai + n]]
+    return {"total": len(ids), "items": items}
+
+
+@app.get("/api/resep/{rid}")
+def detail(rid: int):
+    b = bot()
+    if rid not in b.resep.index:
+        raise HTTPException(404, "Resep tidak ditemukan")
+    r = b.resep.loc[rid]
+    return ringkas(rid) | {
+        "bahan": [x.strip() for x in str(r["bahan"]).split(" | ") if x.strip()],
+        "langkah": [x.strip() for x in str(r["langkah"]).split(" | ") if x.strip()],
+        "bahan_norm": b.bahan_norm[rid]}
+
+
+# Lokal: sajikan folder public/ juga (di Vercel file statis dilayani langsung, bukan lewat fungsi ini)
+PUBLIC = ROOT / "public"
+
+
+@app.get("/{path:path}", include_in_schema=False)
+def statis(path: str):
+    berkas = (PUBLIC / path).resolve()
+    if path and berkas.is_file() and PUBLIC.resolve() in berkas.parents:
+        return FileResponse(berkas)
+    return FileResponse(PUBLIC / "index.html")
