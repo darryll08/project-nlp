@@ -197,7 +197,8 @@ function percakapanBaru() {
 
 // Dari halaman detail: jadikan resep ini "resep nomor 1" di sesi, lalu minta asisten membukanya.
 function bukaDiChat(id, tanya) {
-  sesi = { ...sesi, resep_terakhir: [id], resep_dibahas: id };
+  // ditampilkan juga diisi: tanpa itu chatbot menganggap belum ada resep yang sedang dibahas
+  sesi = { ...sesi, resep_terakhir: [id], resep_dibahas: id, ditampilkan: [...(sesi.ditampilkan || []).filter(x => x !== id), id] };
   kirim(tanya || "resep nomor 1");
 }
 

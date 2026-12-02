@@ -286,6 +286,10 @@ class Sesi:
                            or (ada and dialog.jumlah_diminta(pesan))
                            or dialog.tanya_pengganti(pesan) is not None
                            or (re.search(dialog.POLA_NAMA_MASAKAN, t) and bool(set(t.split()) & b.kata_judul)))
+        if not topik_masak and ada and re.search(POLA_TAKARAN, t):
+            # "garamnya berapa?": bumbu pokok tidak diekstrak sebagai bahan, jadi dicek ke bahan resep yang dibahas
+            bahan_resep = BAHAN_POKOK | (b.bahan_semua(self.resep_dibahas) if self.resep_dibahas is not None else set())
+            topik_masak = bool(set(dialog.tanpa_akhiran(pesan).split()) & {w for x in bahan_resep for w in x.split()})
         if re.search(dialog.POLA_TERIMA_KASIH, t) and not dimiliki:
             return info | {"intent": dialog.UMUM, "jawaban_tetap": JAWABAN_TERIMA_KASIH}
         if re.search(dialog.POLA_SAPA, t) and not dimiliki and len(t.split()) <= 4:
