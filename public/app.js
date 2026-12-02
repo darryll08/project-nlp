@@ -1,4 +1,4 @@
-// Asisten Dapur — frontend tanpa build. Server tidak menyimpan percakapan: status sesi disimpan di localStorage.
+// Resepin — frontend tanpa build. Server tidak menyimpan percakapan: status sesi disimpan di localStorage.
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const md = s => DOMPurify.sanitize(marked.parse(s || "", { breaks: false }));

@@ -42,7 +42,7 @@ JAWABAN_KESEHATAN = ("Maaf, aku tidak bisa membantu soal obat, penyakit, atau in
 JAWABAN_LUAR_TOPIK = ("Maaf, aku cuma bisa membantu seputar masak-memasak. 🙏 "
                       "Coba sebutkan bahan yang ada di dapurmu (misalnya \"aku punya tempe sama kecap\") "
                       "atau masakan yang ingin kamu buat (misalnya \"mau masak ayam goreng mentega\").")
-JAWABAN_SAPA = ("Halo! Aku Asisten Dapur. 👋 Sebutkan bahan yang kamu punya (misalnya \"aku punya ayam, kecap, "
+JAWABAN_SAPA = ("Halo! Aku Resepin. 👋 Sebutkan bahan yang kamu punya (misalnya \"aku punya ayam, kecap, "
                 "sama kentang\") atau masakan yang ingin kamu buat, nanti aku carikan resepnya.")
 JAWABAN_TERIMA_KASIH = "Sama-sama! Selamat memasak, semoga hasilnya enak. 😊 Kalau butuh ide lagi, tinggal tanya ya."
 POLA_DETAIL = r"\b(resep\w*|lengkap\w*|cara (bikin|buat|masak|membuat)\w*|caranya|langkah\w*|bikinnya|masaknya)\b"

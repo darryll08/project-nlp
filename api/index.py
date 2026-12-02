@@ -1,4 +1,4 @@
-"""API website Asisten Dapur (FastAPI). Dipakai Vercel (api/index.py) dan lokal:
+"""API website Resepin (FastAPI). Dipakai Vercel (api/index.py) dan lokal:
 
     uvicorn api.index:app --reload        -> http://localhost:8000
 
@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 from src import llm, prompt  # noqa: E402
 from src.chatbot import Chatbot  # noqa: E402
 
-app = FastAPI(title="Asisten Dapur")
+app = FastAPI(title="Resepin")
 
 
 @lru_cache(maxsize=1)
