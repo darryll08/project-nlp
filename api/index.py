@@ -4,6 +4,7 @@
 
 Server tidak menyimpan percakapan: status sesi dikirim klien setiap pesan (POST /api/chat) dan dikembalikan lagi.
 """
+import re
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -68,18 +69,24 @@ def chat(p: Pesan):
         return {"teks": "Maaf, asisten sedang tidak bisa menjawab pertanyaan ini (layanan LLM tidak tersedia). "
                         "Coba sebutkan bahan yang kamu punya untuk mendapat daftar resep.",
                 "kartu": [], "resep_dibuka": None, "sesi": p.sesi, "galat": True}
-    kartu = []
-    if hasil.get("kartu"):
-        teks = teks.replace(hasil["kartu"], "").rstrip()
+    kartu, judul_daftar, md = [], "", hasil.get("kartu") or ""
+    # id resep diambil dari daftar Markdown buatan kode, jadi urutan dan isinya sama persis dengan versi Streamlit
+    ids = list(dict.fromkeys(int(x) for x in re.findall(r"`#(\d+)`", md)))
+    rinci = {h["id"]: h for h in hasil.get("hasil", [])}
+    # mode bahan tanpa rincian (mis. "Resep lain tanpa X"): bahan yang kurang hanya ada di Markdown, jadi Markdown dipakai
+    if ids and (sesi.mode != "bahan" or all(i in rinci for i in ids)):
+        teks = teks.replace(md, "").rstrip()
+        m = re.match(r"\s*\*\*(.+?)\*\*", md)
+        judul_daftar = m.group(1).rstrip(":") if m and m.group(1) not in prompt.JUDUL_KELOMPOK.values() else ""
         nomor = {rid: n for n, rid in enumerate(sesi.resep_terakhir, 1)}
-        for h in hasil.get("hasil", []):
-            k = ringkas(h["id"]) | {"nomor": nomor.get(h["id"]), "kelompok": h.get("kelompok"),
-                                    "kelompok_judul": prompt.JUDUL_KELOMPOK.get(h.get("kelompok", 0), "")}
-            if sesi.mode == "bahan":
+        for rid in ids:
+            k, h = ringkas(rid) | {"nomor": nomor.get(rid)}, rinci.get(rid)
+            if h and sesi.mode == "bahan":
                 k |= {"kurang": h.get("kurang", []), "tidak_dipakai": h.get("tidak_dipakai", []),
-                      "pelengkap": h.get("pelengkap", [])}
+                      "pelengkap": h.get("pelengkap", []), "kelompok": h.get("kelompok"),
+                      "kelompok_judul": "" if judul_daftar else prompt.JUDUL_KELOMPOK.get(h.get("kelompok", 0), "")}
             kartu.append(k)
-    return {"teks": teks, "kartu": kartu, "mode": sesi.mode,
+    return {"teks": teks, "kartu": kartu, "judul_daftar": judul_daftar, "mode": sesi.mode,
             "resep_dibuka": sesi.resep_dibahas if hasil.get("resep_md") else None,
             "sesi": sesi.ke_dict()}
 

@@ -320,6 +320,8 @@ class Sesi:
         minta_lagi = (re.search(dialog.POLA_LAGI, t)
                       or (dialog.jumlah_diminta(pesan) and not (nama_masakan and dialog.kata_masakan(pesan))))
         if ada and minta_lagi and not dimiliki:
+            if dihindari:  # "gak ada wortel, ada resep lain?": bahan yang tidak ada jangan diabaikan
+                return self._tanpa(info, dihindari, k)
             return self._daftar(info, k, lagi=True)
 
         # 3. Pertanyaan tentang resep yang sedang dibahas

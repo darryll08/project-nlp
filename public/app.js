@@ -59,9 +59,9 @@ const DISCLAIMER = `Demo akademik UAS NLP Kelompok C. Pesanmu dikirim ke Gemini 
 
 function kartuHTML(m) {
   if (!m.kartu?.length) return "";
-  let html = "", grup = null;
+  let html = m.judul_daftar ? `<div class="kelompok">${esc(m.judul_daftar)}</div>` : "", grup = null;
   const baris = k => {
-    const status = m.mode !== "bahan" ? "" : k.kurang?.length
+    const status = !Array.isArray(k.kurang) ? "" : k.kurang.length
       ? `<span class="status kurang">${IK.troli}Kurang: ${esc(k.kurang.slice(0, 3).join(", "))}${k.kurang.length > 3 ? ` +${k.kurang.length - 3}` : ""}</span>`
       : `<span class="status siap">${IK.cek}Bisa langsung dimasak</span>`;
     return `<div class="baris"><div class="ikon-kat" style="background:${warna(k.kategori)}">${huruf(k)}</div>
@@ -69,7 +69,7 @@ function kartuHTML(m) {
       <div class="meta">${esc([k.kesulitan, k.metode, k.n_bahan + " bahan"].filter(Boolean).join(" · "))}</div></div>
       ${status}<button class="buka" data-nomor="${k.nomor || ""}" data-id="${k.id}">Buka${IK.kanan}</button></div>`;
   };
-  const kelompok = m.mode === "bahan" && m.kartu.length > 0;
+  const kelompok = m.kartu.some(k => k.kelompok_judul);
   let isi = [];
   for (const k of m.kartu) {
     if (kelompok && k.kelompok_judul !== grup) {
@@ -79,7 +79,7 @@ function kartuHTML(m) {
     }
     isi.push(baris(k));
   }
-  html += `<div class="daftar" style="${kelompok ? "" : "margin-top:12px"}">${isi.join("")}</div>`;
+  html += `<div class="daftar" style="${kelompok || m.judul_daftar ? "" : "margin-top:12px"}">${isi.join("")}</div>`;
   return html + `<div class="catatan">Ketik nomornya untuk membuka resep, atau "ide lagi" untuk pilihan lain.</div>`;
 }
 
@@ -150,7 +150,7 @@ async function kirim(teks) {
   try {
     const r = await api("/api/chat", { pesan: teks, sesi });
     sesi = r.sesi;
-    pesan.push({ dari: "bot", teks: r.teks, kartu: r.kartu, mode: r.mode, resep_dibuka: r.resep_dibuka });
+    pesan.push({ dari: "bot", teks: r.teks, kartu: r.kartu, judul_daftar: r.judul_daftar, mode: r.mode, resep_dibuka: r.resep_dibuka });
   } catch (e) {
     pesan.push({ dari: "bot", teks: "Maaf, server sedang tidak bisa dihubungi. Coba lagi sebentar lagi." });
   }
