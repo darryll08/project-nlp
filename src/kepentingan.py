@@ -16,7 +16,10 @@ from collections import Counter
 from . import dialog
 from .normalisasi import ekstrak_bahan
 
-UMUM = {"cabai"}  # nama umum: "cabai" mencakup cabai rawit, cabai merah, cabai hijau, ...
+# Kata umum yang oleh kamus dipetakan ke satu jenis ("kecap" -> kecap manis). Untuk bahan yang DIHINDARI,
+# kata umum berarti semua jenisnya: "gak pake kecap" = tanpa kecap manis, kecap asin, kecap ikan, ...
+UMUM = {"cabai": "cabai merah", "kecap": "kecap manis", "gula": "gula pasir", "minyak": "minyak goreng",
+        "sawi": "sawi hijau", "daging": "daging sapi", "sapi": "daging sapi", "kambing": "daging kambing"}
 
 MIN_SEJENIS = 15
 # Kata judul yang bukan nama masakan maupun bahan, jadi dibuang paling awal

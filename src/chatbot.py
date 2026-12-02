@@ -30,7 +30,7 @@ import pandas as pd
 
 from . import ROOT, dialog, llm, pengganti, prompt
 from .bahan_app import TERLALU_UMUM, rapikan_tampilan
-from .normalisasi import BAHAN_POKOK, ekstrak_bahan, normalisasi
+from .normalisasi import BAHAN_POKOK, ekstrak_bahan, muat_kamus, normalisasi
 from .ejaan import Ejaan
 from .kepentingan import UMUM, Kepentingan
 from .peran import OPSIONAL, UTAMA, buat_peran
@@ -53,6 +53,23 @@ POLA_TAKARAN = r"\b(berapa|secukupnya|takaran\w*|sendok|gram|seberapa|banyaknya)
 MEREK = {r"sun ?kara|santan kara|\bkara\b": "santan", r"\bbango\b": "kecap manis", r"blue ?band|palmia": "margarin",
          r"\bsaori\b": "saus tiram", r"\bsasa\b|masako|royco|\bajinomoto\b": "penyedap"}
 # Bahan lain yang biasanya mengandung bahan pemicu alergi
+def umum_dihindari(t: str, dihindari: list[str]) -> list[str]:
+    """Kata umum yang ditulis polos ("gak pake kecap", bukan "kecap asin") -> semua jenisnya (lihat UMUM)."""
+    kamus, w = muat_kamus(), t.split()
+    for i, x in enumerate(w):
+        u = "cabai" if x == "cabe" else x
+        if u not in UMUM or UMUM[u] not in dihindari:
+            continue
+        # "kecap asin", "daging sapi", "cabe ijo": jenisnya disebut, jadi tidak diubah
+        pasangan = [f"{x} {w[i + 1]}" if i + 1 < len(w) else "", f"{w[i - 1]} {x}" if i else ""]
+        if any(p in kamus for p in pasangan) or (u == "cabai" and i + 1 < len(w) and w[i + 1] in ("ijo", "keriting", "besar")):
+            continue
+        dihindari = [u if y == UMUM[u] else y for y in dihindari]
+    return list(dict.fromkeys(dihindari))
+
+
+KATA_JUDUL_UMUM = {"dan", "ala", "yang", "resep", "enak", "buat", "bikin", "cara", "with", "and", "the", "simple",
+                   "mudah", "praktis", "spesial", "special", "super", "sederhana", "rumahan", "khas", "versi", "untuk"}
 TURUNAN = {"udang": ("udang", "terasi", "ebi", "petis", "kerupuk", "saus tiram"),
            "telur": ("telur puyuh", "kuning telur", "putih telur", "mayones"),
            "telur ayam": ("telur", "kuning telur", "putih telur", "mayones"),
@@ -92,6 +109,9 @@ class Chatbot:
         # Metode terbaik dari notebook 04: BM25 dengan normalisasi, dokumen = judul + bahan_norm
         dok = (self.resep["judul"] + " " + self.resep["bahan_norm"].fillna("")).tolist()
         self.retriever = BM25Retriever(token_norm).fit(dok)
+        # Kata yang sering muncul di judul (rendang, opor, seblak, ...): "cara bikin rendang" = topik masak
+        kata = Counter(w for s in self.resep["judul"].str.lower() for w in set(re.findall(r"[a-z]{3,}", s)))
+        self.kata_judul = {w for w, n in kata.items() if n >= 5} - KATA_JUDUL_UMUM
 
     def bahan_semua(self, rid: int) -> frozenset[str]:
         """Semua bahan yang disebut resep: daftar bahan ternormalisasi, ditambah yang tertulis di judul, baris bahan, dan
@@ -250,9 +270,7 @@ class Sesi:
         b = self.bot
         t = dialog._teks(pesan)
         dimiliki, dihindari = ekstrak_bahan(pesan)
-        # kamus memetakan "cabai" polos ke "cabai merah"; untuk bahan yang dihindari artinya semua jenis cabai
-        if re.search(r"\b(cabai|cabe)\b(?! *(merah|rawit|hijau|ijo|keriting|besar|bubuk))", t):
-            dihindari = ["cabai" if x == "cabai merah" else x for x in dihindari]
+        dihindari = umum_dihindari(t, dihindari)
         if re.search(r"\balergi\b", t):
             self.alergi |= set(dihindari)
         ada = bool(self.ditampilkan)
@@ -266,7 +284,8 @@ class Sesi:
                            or re.search(dialog.POLA_LAGI, t) or dialog.nomor_rujukan(pesan) is not None
                            or (dialog.tanya_umum(pesan) and dialog.soal_makanan(pesan))
                            or (ada and dialog.jumlah_diminta(pesan))
-                           or dialog.tanya_pengganti(pesan) is not None)
+                           or dialog.tanya_pengganti(pesan) is not None
+                           or (re.search(dialog.POLA_NAMA_MASAKAN, t) and bool(set(t.split()) & b.kata_judul)))
         if re.search(dialog.POLA_TERIMA_KASIH, t) and not dimiliki:
             return info | {"intent": dialog.UMUM, "jawaban_tetap": JAWABAN_TERIMA_KASIH}
         if re.search(dialog.POLA_SAPA, t) and not dimiliki and len(t.split()) <= 4:
