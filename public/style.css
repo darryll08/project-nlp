@@ -203,7 +203,8 @@ main { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height:
   .msg-bot .logo { display: none; }
   .baris { gap: 12px; padding: 12px; flex-wrap: wrap; }
   .baris .tengah { flex-basis: calc(100% - 60px); }
-  .baris .status, .baris .buka { margin-left: 60px; } .baris .buka { margin-left: auto; }
+  .baris .status { margin-left: 60px; white-space: normal; max-width: calc(100% - 60px); }
+  .baris .buka { margin-left: auto; }
   .beranda h2 { font-size: 34px; line-height: 42px; }
   .contoh { grid-template-columns: 1fr; }
   .angka { gap: 24px; }

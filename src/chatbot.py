@@ -53,6 +53,7 @@ POLA_TAKARAN = r"\b(berapa|secukupnya|takaran\w*|sendok|gram|seberapa|banyaknya)
 MEREK = {r"sun ?kara|santan kara|\bkara\b": "santan", r"\bbango\b": "kecap manis", r"blue ?band|palmia": "margarin",
          r"\bsaori\b": "saus tiram", r"\bsasa\b|masako|royco|\bajinomoto\b": "penyedap"}
 # Bahan lain yang biasanya mengandung bahan pemicu alergi
+UMUM = {"cabai"}  # nama umum: "cabai" cocok dengan cabai rawit, cabai merah, cabai hijau, ...
 TURUNAN = {"udang": ("udang", "terasi", "ebi", "petis", "kerupuk", "saus tiram"),
            "telur": ("telur puyuh", "kuning telur", "putih telur", "mayones"),
            "telur ayam": ("telur", "kuning telur", "putih telur", "mayones"),
@@ -112,7 +113,7 @@ class Chatbot:
         """Bahan di resep rid yang sama dengan bahan (turunan=True: termasuk yang biasanya mengandungnya)."""
         ada = self.bahan_semua(rid)
         kata = set(bahan.split())
-        hasil = [x for x in ada if x == bahan or (len(kata) == 1 and turunan and bahan in x.split())]
+        hasil = [x for x in ada if x == bahan or (len(kata) == 1 and (turunan or bahan in UMUM) and bahan in x.split())]
         if turunan:
             hasil += [a for x in TURUNAN.get(bahan, ()) for a in ada if f" {x} " in f" {a} " and a not in hasil]
         if not hasil and re.search(rf"\b{re.escape(bahan)}\b", " ".join(str(self.resep.at[rid, k]) for k in ("judul", "bahan", "langkah")).lower()):
@@ -250,6 +251,9 @@ class Sesi:
         b = self.bot
         t = dialog._teks(pesan)
         dimiliki, dihindari = ekstrak_bahan(pesan)
+        # kamus memetakan "cabai" polos ke "cabai merah"; untuk bahan yang dihindari artinya semua jenis cabai
+        if re.search(r"\b(cabai|cabe)\b(?! *(merah|rawit|hijau|ijo|keriting|besar|bubuk))", t):
+            dihindari = ["cabai" if x == "cabai merah" else x for x in dihindari]
         if re.search(r"\balergi\b", t):
             self.alergi |= set(dihindari)
         ada = bool(self.ditampilkan)
