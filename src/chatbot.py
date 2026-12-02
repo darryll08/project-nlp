@@ -32,7 +32,7 @@ from . import ROOT, dialog, llm, pengganti, prompt
 from .bahan_app import TERLALU_UMUM, rapikan_tampilan
 from .normalisasi import BAHAN_POKOK, ekstrak_bahan, normalisasi
 from .ejaan import Ejaan
-from .kepentingan import Kepentingan
+from .kepentingan import UMUM, Kepentingan
 from .peran import OPSIONAL, UTAMA, buat_peran
 from .retrieval import BM25Retriever, token_norm
 
@@ -53,7 +53,6 @@ POLA_TAKARAN = r"\b(berapa|secukupnya|takaran\w*|sendok|gram|seberapa|banyaknya)
 MEREK = {r"sun ?kara|santan kara|\bkara\b": "santan", r"\bbango\b": "kecap manis", r"blue ?band|palmia": "margarin",
          r"\bsaori\b": "saus tiram", r"\bsasa\b|masako|royco|\bajinomoto\b": "penyedap"}
 # Bahan lain yang biasanya mengandung bahan pemicu alergi
-UMUM = {"cabai"}  # nama umum: "cabai" cocok dengan cabai rawit, cabai merah, cabai hijau, ...
 TURUNAN = {"udang": ("udang", "terasi", "ebi", "petis", "kerupuk", "saus tiram"),
            "telur": ("telur puyuh", "kuning telur", "putih telur", "mayones"),
            "telur ayam": ("telur", "kuning telur", "putih telur", "mayones"),

@@ -16,6 +16,8 @@ from collections import Counter
 from . import dialog
 from .normalisasi import ekstrak_bahan
 
+UMUM = {"cabai"}  # nama umum: "cabai" mencakup cabai rawit, cabai merah, cabai hijau, ...
+
 MIN_SEJENIS = 15
 # Kata judul yang bukan nama masakan maupun bahan, jadi dibuang paling awal
 SIFAT = {"pedas", "pedes", "manis", "asam", "asem", "gurih", "segar", "kering", "basah", "lezat", "nikmat", "sehat",
@@ -80,6 +82,8 @@ class Kepentingan:
         kata, ids = self.sejenis(rid)
         if not ids:
             return None, 0, []
+        if bahan in UMUM:  # "cabai": cabai rawit, cabai merah, ... semuanya dihitung
+            return sum(any(bahan in x.split() for x in self.bot.bahan_norm[i]) for i in ids) / len(ids), len(ids), kata
         return sum(bahan in self.bot.bahan_norm[i] for i in ids) / len(ids), len(ids), kata
 
     def di_judul(self, rid: int, bahan: str) -> bool:
