@@ -36,6 +36,18 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip-gelap { border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); border-radius: 99px; padding: 3px 12px; font-size: 13px; }
 .chip-gelap s { opacity: .6; }
+.riwayat { display: grid; gap: 2px; }
+.riwayat-item { display: flex; align-items: center; border-radius: 8px; }
+.riwayat-item:hover, .riwayat-item.aktif { background: rgba(255,255,255,.08); }
+.riwayat-item button { background: none; border: 0; color: inherit; text-align: left; padding: 6px 8px; min-width: 0; }
+.riwayat-item [data-riwayat] { flex: 1; display: grid; }
+.riwayat-item span { font-size: 13px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.riwayat-item small { font-size: 11px; opacity: .6; }
+.riwayat-item .hapus { opacity: .5; font-size: 16px; } .riwayat-item .hapus:hover { opacity: 1; }
+.riwayat-beranda { width: 100%; max-width: 800px; margin-top: 28px; text-align: left; }
+.riwayat-beranda .riwayat { background: var(--putih); border: 1px solid var(--garis); border-radius: var(--r2); padding: 6px; }
+.riwayat-beranda .riwayat-item:hover, .riwayat-beranda .riwayat-item.aktif { background: var(--krem); }
+.riwayat-beranda small { color: var(--rose); opacity: 1; }
 .side-foot { padding: 16px 8px 0; }
 .llm { font-size: 12px; margin: 0 0 12px; display: flex; gap: 8px; align-items: center; opacity: .85; }
 .llm i { width: 8px; height: 8px; border-radius: 50%; background: var(--blush); }

@@ -23,6 +23,8 @@ const IK = {
 let INFO = { jumlah_resep: 14942, kategori: {}, llm_aktif: false, llm: "" };
 let sesi = bacaLS("ad_sesi", {});
 let pesan = bacaLS("ad_pesan", []);
+let cid = bacaLS("ad_cid", null) || Date.now();     // id percakapan yang sedang dibuka
+let riwayat = bacaLS("ad_riwayat", []);              // percakapan lama, terbaru dulu, maks. 20 (hanya di browser ini)
 let tersimpan = bacaLS("ad_simpan", {});
 let sibuk = false;
 
@@ -42,7 +44,8 @@ function renderSidebar() {
   $("#side-state").innerHTML = `<div class="label">Bahan yang kamu punya</div>` +
     (bahan.length ? chip(bahan) : `<p>Belum ada. Sebutkan bahan di kolom chat, nanti tercatat di sini.</p>`) +
     (hindar.length ? `<div class="label">Dihindari</div>${chip(hindar, true)}` : "") +
-    `<div class="label">Preferensi</div>` + (pref.length ? chip(pref) : `<p>Contoh: tidak pedas, tanpa oven, alergi udang.</p>`);
+    `<div class="label">Preferensi</div>` + (pref.length ? chip(pref) : `<p>Contoh: tidak pedas, tanpa oven, alergi udang.</p>`) +
+    (riwayat.length ? `<div class="label">Riwayat</div><div class="riwayat">${riwayat.slice(0, 8).map(itemRiwayat).join("")}</div>` : "");
   $("#nav-simpan").textContent = Object.keys(tersimpan).length || "";
   $("#nav-jumlah").textContent = INFO.jumlah_resep.toLocaleString("id-ID");
 }
@@ -115,6 +118,7 @@ function viewChat() {
       </div>
       <div class="angka"><div><b>${INFO.jumlah_resep.toLocaleString("id-ID")}</b><small>resep Cookpad</small></div>
         <div><b>8</b><small>kategori</small></div><div><b>116</b><small>bahan baku dikenali</small></div></div>
+      ${riwayat.length ? `<div class="riwayat-beranda"><div class="kelompok">Percakapan sebelumnya</div><div class="riwayat">${riwayat.slice(0, 5).map(itemRiwayat).join("")}</div></div>` : ""}
     </div>${komposer("Tulis bahan yang kamu punya…")}</div>`;
   } else {
     main.innerHTML = `<div class="topbar"><h1>Tanya Asisten</h1><p>Bumbu pokok (garam, gula, minyak, bawang) dianggap selalu ada</p></div>
@@ -155,11 +159,38 @@ async function kirim(teks) {
     pesan.push({ dari: "bot", teks: "Maaf, server sedang tidak bisa dihubungi. Coba lagi sebentar lagi." });
   }
   sibuk = false;
-  simpanLS("ad_sesi", sesi); simpanLS("ad_pesan", pesan.slice(-40));
+  simpanLS("ad_sesi", sesi); simpanLS("ad_pesan", pesan.slice(-40)); simpanRiwayat();
+  renderSidebar(); if (route().nama === "chat") viewChat();
+}
+
+const waktu = w => new Date(w).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const itemRiwayat = r => `<div class="riwayat-item ${r.id === cid ? "aktif" : ""}"><button data-riwayat="${r.id}"><span>${esc(r.judul)}</span><small>${waktu(r.waktu)}</small></button>
+  <button class="hapus" data-hapus-riwayat="${r.id}" aria-label="Hapus percakapan ini">×</button></div>`;
+
+function simpanRiwayat() {
+  if (!pesan.length) return;
+  const judul = (pesan.find(m => m.dari === "user")?.teks || "Percakapan").slice(0, 60);
+  riwayat = [{ id: cid, judul, waktu: Date.now(), sesi, pesan: pesan.slice(-40) }, ...riwayat.filter(r => r.id !== cid)].slice(0, 20);
+  simpanLS("ad_riwayat", riwayat); simpanLS("ad_cid", cid);
+}
+
+function bukaRiwayat(id) {
+  const r = riwayat.find(x => x.id === id);
+  if (!r || sibuk) return;
+  cid = r.id; sesi = r.sesi; pesan = r.pesan;
+  simpanLS("ad_sesi", sesi); simpanLS("ad_pesan", pesan); simpanLS("ad_cid", cid);
+  renderSidebar(); if (route().nama === "chat") viewChat(); else location.hash = "#/";
+}
+
+function hapusRiwayat(id) {
+  riwayat = riwayat.filter(x => x.id !== id); simpanLS("ad_riwayat", riwayat);
+  if (id === cid) { cid = Date.now(); sesi = {}; pesan = []; simpanLS("ad_sesi", sesi); simpanLS("ad_pesan", pesan); simpanLS("ad_cid", cid); }
   renderSidebar(); if (route().nama === "chat") viewChat();
 }
 
 function percakapanBaru() {
+  if (sibuk) return;
+  simpanRiwayat(); cid = Date.now(); simpanLS("ad_cid", cid);
   sesi = {}; pesan = []; simpanLS("ad_sesi", sesi); simpanLS("ad_pesan", pesan);
   renderSidebar(); location.hash = "#/"; viewChat();
 }
@@ -289,9 +320,11 @@ function render() {
 }
 
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-kirim],[data-simpan],.buka");
+  const t = e.target.closest("[data-kirim],[data-simpan],[data-riwayat],[data-hapus-riwayat],.buka");
   if (!t) return;
-  if (t.dataset.simpan) {
+  if (t.dataset.riwayat) bukaRiwayat(+t.dataset.riwayat);
+  else if (t.dataset.hapusRiwayat) hapusRiwayat(+t.dataset.hapusRiwayat);
+  else if (t.dataset.simpan) {
     e.preventDefault(); e.stopPropagation();
     const r = kat.items.find(x => x.id == t.dataset.simpan) || tersimpan[t.dataset.simpan];
     if (r) { toggleSimpan(r); t.classList.toggle("on", !!tersimpan[r.id]); if (route().nama === "tersimpan") viewTersimpan(); }
