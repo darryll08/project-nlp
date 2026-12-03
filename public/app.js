@@ -329,11 +329,14 @@ async function viewDetail(id) {
   let r;
   try { r = await api(`/api/resep/${id}`); } catch { $("#main").innerHTML = `<div class="kepala"><a class="kembali" href="#/resep">${IK.kiri}Semua Resep</a></div><div class="isi"><div class="kosong">Resep #${esc(id)} tidak ditemukan.</div></div>`; return; }
   const punya = sesi.bahan || [];
-  const ada = b => punya.some(x => b.toLowerCase().includes(x));
+  const ada = b => punya.some(x => new RegExp(`\\b${x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(b));
   const sub = b => /:\s*$/.test(b);
   const bahan = r.bahan.filter(b => !sub(b));
-  // bumbu pokok (garam, air, minyak, ...) dianggap selalu ada, sama seperti di chatbot
-  const pokok = b => (r.pokok || []).some(x => new RegExp(`\\b${x}\\b`, "i").test(b));
+  // bumbu pokok dianggap selalu ada, sama seperti di chatbot (gula = gula pasir, lada = merica, minyak = minyak goreng);
+  // frasa yang bukan bumbu pokok dibuang dulu: "selada air", "air jeruk", "gula merah", "minyak wijen", "lada hitam"
+  const BUKAN = /selada air|air (jeruk|kelapa|asam|lemon|nipis|perasan|santan)|gula (merah|aren|jawa|palem)|minyak (wijen|zaitun)|lada hitam/gi;
+  const POKOK = /\b(garam|gula|minyak|merica|lada|penyedap|bawang (merah|putih)|air)\b/i;
+  const pokok = b => !ada(b) && POKOK.test(b.replace(BUKAN, ""));
   const kurang = bahan.filter(b => !pokok(b) && !(punya.length && ada(b)));
   const pedas = ["tidak pedas", "sedikit pedas", "pedas", "sangat pedas"][Math.min(r.pedas, 3)];
   const llm = INFO.llm_aktif;
@@ -345,10 +348,12 @@ async function viewDetail(id) {
     <div class="aksi"><button class="btn utama" data-tanya="">${IK.kirim}Buka di chat</button>
       <button class="btn" id="simpan-detail" aria-pressed="false">${IK.hati}<span>${tersimpan[r.id] ? "Tersimpan" : "Simpan"}</span></button></div>
     <div class="detail"><div>
-      <section class="panel"><h2>Bahan <small>${punya.length ? `${bahan.length - kurang.length} dari ${bahan.length} sudah ada` : `${bahan.length} bahan`}</small></h2>
+      <section class="panel"><h2>Bahan <small>${bahan.length} bahan</small></h2>
+        <p class="legenda">${punya.length ? `<span><i class="cek ya">${IK.cek}</i>ada di chat ini (${esc(punya.join(", "))}): ${bahan.filter(ada).length}</span>` : ""}
+          <span><i class="cek pokok">${IK.cek}</i>bumbu pokok, dianggap ada: ${bahan.filter(pokok).length}</span></p>
         <ul class="bahan-li">${r.bahan.map(b => sub(b) ? `<li class="sub">${esc(b.replace(/:\s*$/, ""))}</li>`
-          : `<li><span class="cek ${ada(b) || pokok(b) ? "ya" : ""}" role="img" aria-label="${ada(b) ? "punya" : pokok(b) ? "bumbu pokok, dianggap ada" : "belum punya"}">${ada(b) || pokok(b) ? IK.cek : ""}</span>${esc(b)}</li>`).join("")}</ul>
-        ${kurang.length ? `<div class="salin"><p>${punya.length ? `Belum punya ${kurang.length} bahan` : "Daftar belanja"}. Bumbu pokok dianggap ada.</p>
+          : `<li><span class="cek ${ada(b) ? "ya" : pokok(b) ? "pokok" : ""}" role="img" aria-label="${ada(b) ? "ada di chat ini" : pokok(b) ? "bumbu pokok, dianggap ada" : "belum punya"}">${ada(b) || pokok(b) ? IK.cek : ""}</span>${esc(b)}</li>`).join("")}</ul>
+        ${kurang.length ? `<div class="salin"><p>${punya.length ? `Belum punya ${kurang.length} bahan` : `Daftar belanja: ${kurang.length} bahan`}</p>
           <button class="btn" id="salin-belanja">Salin daftar belanja</button></div>` : ""}
       </section>
       <section class="panel tanya"><h2>Tanya tentang resep ini</h2>
