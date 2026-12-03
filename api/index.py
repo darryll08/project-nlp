@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT))
 from src import llm, prompt  # noqa: E402
 from src.chatbot import Chatbot  # noqa: E402
 from src.normalisasi import BAHAN_POKOK  # noqa: E402
+from api.foto import foto, slug_awal  # noqa: E402
 
 app = FastAPI(title="Resepin")
 
@@ -42,7 +43,7 @@ def ringkas(rid: int) -> dict:
     return {"id": int(rid), "judul": str(r["judul"]).strip(), "kategori": teks("kategori"),
             "kesulitan": teks("kesulitan"), "metode": teks("metode").replace(";", ","),
             "n_bahan": _angka(f.get("n_bahan_norm")), "n_langkah": _angka(f.get("n_langkah")),
-            "pedas": _angka(f.get("skor_pedas"))}
+            "pedas": _angka(f.get("skor_pedas")), "foto": foto(str(r["judul"]), teks("kategori"))}
 
 
 class Pesan(BaseModel):
@@ -57,6 +58,48 @@ def info():
     kategori = b.fitur["kategori"].fillna("").str.split(r"\s*;\s*").explode().value_counts()
     return {"llm_aktif": aktif, "jumlah_resep": len(b.resep),
             "kategori": {k: int(v) for k, v in kategori.items() if k}}
+
+
+# Beranda: satu resep per masakan untuk hero, dan koleksi bertema. Tetap sama sepanjang hari (diacak per tanggal).
+@app.get("/api/beranda")
+def beranda():
+    import datetime
+    import random
+    b = bot()
+    acak = random.Random(datetime.date.today().isoformat())
+    f = b.fitur.reindex(b.resep.index)
+    kat1 = f["kategori"].fillna("").str.split(";").str[0].str.strip()
+    judul = b.resep["judul"].astype(str)
+    # judul pendek dan bukan sulit: yang paling "khas" untuk mewakili satu masakan
+    # judul yang diawali nama masakannya (mis. "Rendang ala emak"), supaya foto ilustrasi memang mewakili judul
+    calon = b.resep.index[(judul.str.len() < 30) & ~judul.str.contains("#") & (f["kesulitan"] != "sulit")].tolist()
+    acak.shuffle(calon)
+    hero, dipakai = [], set()
+    for i in calon:
+        s = slug_awal(judul[i])
+        if s and s not in dipakai:
+            dipakai.add(s)
+            hero.append(ringkas(i))
+        if len(hero) == 16:
+            break
+
+    def koleksi(nama, filter_, ids):
+        ids = list(ids)
+        acak.shuffle(ids)
+        return {"nama": nama, "filter": filter_, "jumlah": len(ids), "resep": [ringkas(i) for i in ids[:3]]}
+    pilihan = [
+        koleksi("Cepat dan mudah", "kesulitan=mudah", f.index[f["kesulitan"] == "mudah"]),
+        koleksi("Pedas nampol", "pedas=3", f.index[f["skor_pedas"] >= 3]),
+        koleksi("Lauk tahu dan tempe", "kategori=Tahu,Tempe", f.index[kat1.isin(["Tahu", "Tempe"])]),
+        koleksi("Olahan kambing", "kategori=Kambing", f.index[kat1 == "Kambing"]),
+    ]
+    acak_ids = b.resep.index.tolist()
+    acak.shuffle(acak_ids)
+    kategori = []
+    for k in ["Ayam", "Sapi", "Kambing", "Ikan", "Udang & seafood", "Telur", "Tahu", "Tempe"]:
+        kategori.append({"nama": k, "jumlah": int(f["kategori"].fillna("").str.contains(k, regex=False).sum()),
+                         "foto": foto("", k)})
+    return {"hero": hero, "pilihan": pilihan, "hari_ini": [ringkas(i) for i in acak_ids[:8]], "kategori": kategori}
 
 
 @app.post("/api/chat")
@@ -93,7 +136,7 @@ def chat(p: Pesan):
 
 
 @app.get("/api/resep")
-def daftar(q: str = "", kategori: str = "", kesulitan: str = "", bahan: str = "", mulai: int = 0, n: int = 24):
+def daftar(q: str = "", kategori: str = "", kesulitan: str = "", bahan: str = "", pedas: int = 0, mulai: int = 0, n: int = 24):
     b = bot()
     n = max(1, min(n, 60))
     punya = [x.strip().lower() for x in bahan.split(",") if x.strip()]
@@ -102,8 +145,11 @@ def daftar(q: str = "", kategori: str = "", kesulitan: str = "", bahan: str = ""
     else:
         ids = b.resep.index.tolist()
     f = b.fitur.reindex(ids)
-    if kategori:
-        f = f[f["kategori"].fillna("").str.contains(kategori, regex=False)]
+    if kategori:  # boleh beberapa, dipisah koma: cocok bila salah satunya ada
+        pola = "|".join(re.escape(k.strip()) for k in kategori.split(",") if k.strip())
+        f = f[f["kategori"].fillna("").str.contains(pola)]
+    if pedas:
+        f = f[f["skor_pedas"].fillna(0) >= pedas]
     if kesulitan:
         f = f[f["kesulitan"] == kesulitan]
     ids = f.index.tolist()

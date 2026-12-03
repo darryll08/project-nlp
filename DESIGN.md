@@ -1,13 +1,14 @@
 # Design — Resepin (website)
 
-Dunia: **nota belanja pasar**. Yang dipunya dicentang, yang kurang jadi daftar belanja. Tata letak mengikuti pola chat (ChatGPT/Claude): sidebar terang dengan riwayat, satu kolom percakapan di tengah. Sumber: `public/style.css` (token di `:root`).
+Dunia: **nota belanja pasar**. Yang dipunya dicentang, yang kurang jadi daftar belanja. Dua bagian: **Beranda** (dashboard pengantar: hero dengan dua lajur foto bergeser, resep pilihan, kategori, cari resep) lalu **Tanya Asisten** dengan pola chat (ChatGPT/Claude). Sidebar marun dengan riwayat dan pola doodle dapur. Sumber: `public/style.css` (token di `:root`).
 
 ## Warna
 Palet marun/rose dipertahankan. Marun hanya untuk aksi utama (tombol kirim, "Buka di chat"), logo, dan tombol aktif.
 
 | Peran | Token | Nilai |
 |---|---|---|
-| Sidebar (lembar nota rangkap) | `--side` | #F6EFEE |
+| Sidebar dan bar atas HP | `--maroon` + doodle putih 6% | #4A1212 |
+| Latar hero, kotak kategori | `--side` + doodle marun 7% | #F6EFEE |
 | Kanvas | `--ground` | #FFFCFC |
 | Permukaan kartu | `--surface` | #FFFFFF |
 | Hover / gelembung pengguna | `--raised` | #F8F2F1 |
@@ -45,3 +46,14 @@ Warna kategori (Ayam, Sapi, …) hanya titik 8px di depan nama kategori.
 
 ## Gerak
 Hanya umpan balik: warna/border 150ms, tekan tombol kirim scale .96, lembar menu 250ms. `cubic-bezier(.2,.7,.2,1)`. `prefers-reduced-motion` mematikan semua transisi.
+
+## Foto
+- Foto ilustrasi dari Wikimedia Commons, 56 berkas `public/img/m/<slug>.webp` (800×600, ±4 MB total), kredit di `public/img/m/KREDIT.md`.
+- Judul resep dicocokkan ke nama masakan (`api/foto.py`), cadangannya foto kategori. Selalu diberi label "ilustrasi" karena bukan foto resep aslinya.
+- Unduh ulang atau ganti foto: `python scripts/ambil_foto.py <slug>` (ubah kata kunci di `CARI` atau paksa berkas lewat `PILIH`).
+
+## Beranda
+- Hero: judul Bricolage 44/50, kotak bahan (kirim langsung ke chat), tombol Tanya Asisten. Dua lajur foto 260×172 bergeser berlawanan (70s/80s, berhenti saat hover, mati saat `prefers-reduced-motion`).
+- Resep pilihan: 4 koleksi mozaik 3 foto + jumlah resep, menuju katalog dengan filter (`#/resep?kesulitan=mudah`, `pedas=3`, `kategori=Tahu,Tempe`).
+- Kategori: lingkaran foto 72px. Cari resep: kotak pencarian + 8 kartu resep hari ini (diacak per tanggal).
+- Tombol melayang "Tanya Asisten" di semua halaman kecuali chat.
