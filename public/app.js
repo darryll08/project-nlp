@@ -47,25 +47,21 @@ const LABEL_PREF = p => [p?.mudah && "yang simpel", p?.terbatas && "hanya bahan 
   p?.pedas_maks === 0 && "tidak pedas", p?.pedas_maks > 0 && "tidak terlalu pedas", ...(p?.tanpa_alat || []).map(a => "tanpa " + a)].filter(Boolean);
 
 function renderSidebar() {
-  const bahan = sesi.bahan || [], hindar = [...new Set([...(sesi.dihindari || []), ...(sesi.alergi || [])])], pref = LABEL_PREF(sesi.pref);
-  // bahan yang dihindari tetap tampil dicoret, tidak dihapus dari daftar
-  const chip = (xs, coret) => `<div class="chips">${xs.map(x => `<span class="chip${coret ? " coret" : ""}">${esc(x)}</span>`).join("")}</div>`;
-  $("#side-state").innerHTML = `<div class="grup">Bahan kamu</div>` +
-    (bahan.length || hindar.length ? chip(bahan) + (hindar.length ? `<div style="height:6px"></div>${chip(hindar, true)}` : "")
-      : `<p>Belum ada. Sebutkan bahan di chat, nanti tercatat di sini.</p>`) +
-    (pref.length ? `<div class="grup">Preferensi</div>${chip(pref)}` : "") +
-    (riwayat.length ? `<div class="grup">Riwayat</div><div class="riwayat">${riwayat.slice(0, 8).map(itemRiwayat).join("")}</div>` : "");
+  // bahan disimpan per percakapan (sesi), jadi ditampilkan di atas chat dan di riwayat, bukan di sidebar
+  $("#side-state").innerHTML = riwayat.length ? `<div class="grup">Riwayat</div><div class="riwayat">${riwayat.slice(0, 12).map(itemRiwayat).join("")}</div>` : "";
   $("#nav-simpan").textContent = Object.keys(tersimpan).length || "";
 }
 
-function renderLLM() {
-  const t = INFO.llm_aktif ? "LLM siap" : "LLM tidak aktif, daftar resep tetap jalan";
-  $("#llm-status").innerHTML = `<i></i>${esc(t)}`;
-  $("#llm-status").classList.toggle("siap", INFO.llm_aktif);
+// bahan, pantangan dan preferensi percakapan yang sedang dibuka
+function bahanChat() {
+  const bahan = sesi.bahan || [], hindar = [...new Set([...(sesi.dihindari || []), ...(sesi.alergi || [])])], pref = LABEL_PREF(sesi.pref);
+  if (!bahan.length && !hindar.length) return "";
+  const chip = (x, c = "") => `<span class="chip ${c}">${esc(x)}</span>`;
+  return `<div class="bahan-chat kolom"><span class="lbl">Bahan di chat ini</span>${bahan.map(x => chip(x)).join("")}${hindar.map(x => chip(x, "coret")).join("")}${pref.map(x => chip(x, "pref")).join("")}
+    <span class="tip">Ketik "tambah telur" untuk menambah. "Aku punya …" mengganti daftar.</span></div>`;
 }
 
 // ---------------------------------------------------------------- chat
-const DISCLAIMER = `Demo akademik UAS NLP Kelompok C. Model bahasa (LLM) menyusun jawaban dari resep Cookpad. Punya alergi? Periksa sendiri bahan resepnya.`;
 
 function kartuHTML(m) {
   if (!m.kartu?.length) return "";
@@ -124,10 +120,9 @@ function viewChat() {
           ["Ada alergi", "aku alergi udang, punya tahu dan sawi"], ["Nama masakan", "mau masak ayam goreng mentega"]]
           .map(([j, t]) => `<button data-kirim="${esc(t)}"><small>${j}</small><span>${esc(t)}</span></button>`).join("")}
       </div>
-      <p class="kecil">${DISCLAIMER}</p>
     </div></div>`;
   } else {
-    main.innerHTML = `<div class="kepala"><h1>Tanya Asisten</h1><p>Bumbu pokok (garam, gula, minyak, bawang) dianggap selalu ada</p></div>
+    main.innerHTML = `${bahanChat()}
       <div class="chat"><div class="pesan-list kolom" id="pesan-list">${pesan.map(pesanHTML).join("")}</div>
       <div class="komposer-wrap">${komposer("Tulis pesan", saranChat())}</div></div>`;
   }
@@ -140,7 +135,7 @@ function komposer(ph, saran = []) {
   return `<div class="komposer${beranda ? "" : " kolom"}">${saran.length ? `<div class="saran">${saran.map(s => `<button class="pil" data-kirim="${esc(s)}">${esc(s)}</button>`).join("")}</div>` : ""}
     <form class="input" id="form"><input id="masukan" autocomplete="off" maxlength="500" placeholder="${ph}" aria-label="Pesan">
     <button class="kirim" ${sibuk ? "disabled" : ""} aria-label="Kirim">${IK.kirim}</button></form>
-    ${beranda ? "" : `<p class="kecil">${DISCLAIMER}</p>`}</div>`;
+    </div>`;
 }
 
 function pasangKomposer() {
@@ -173,7 +168,7 @@ async function kirim(teks) {
 }
 
 const waktu = w => new Date(w).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-const itemRiwayat = r => `<div class="riwayat-item ${r.id === cid ? "aktif" : ""}"><button data-riwayat="${r.id}"><span>${esc(r.judul)}</span><small>${waktu(r.waktu)}</small></button>
+const itemRiwayat = r => `<div class="riwayat-item ${r.id === cid ? "aktif" : ""}"><button data-riwayat="${r.id}"><span>${esc(r.judul)}</span><small>${esc([(r.sesi?.bahan || []).join(", "), waktu(r.waktu)].filter(Boolean).join(" · "))}</small></button>
   <button class="hapus" data-hapus-riwayat="${r.id}" aria-label="Hapus percakapan ini">${IK.x}</button></div>`;
 
 function simpanRiwayat() {
@@ -319,7 +314,7 @@ async function viewBeranda() {
 
     <section class="seksi"><div class="ajak"><div><h2>Bingung mau masak apa?</h2><p>Ceritakan bahan, alergi, atau selera pedasmu. Asisten memilihkan resep dan menjawab pertanyaan soal langkahnya.</p></div>
       <a class="btn" href="#/tanya">Mulai tanya</a></div>
-      <p class="kecil" style="text-align:left;margin-top:16px">${DISCLAIMER} Foto hanya ilustrasi masakan, dari <a href="/img/m/KREDIT.md" target="_blank" rel="noopener">Wikimedia Commons</a>.</p></section>
+      <p class="kecil kredit">Foto ilustrasi: <a href="/img/m/KREDIT.md" target="_blank" rel="noopener">Wikimedia Commons</a></p></section>
   </div>`;
   $("#form-hero").onsubmit = e => { e.preventDefault(); const t = $("#masukan-hero").value.trim(); if (t) kirim(t); else location.hash = "#/tanya"; };
   $("#form-cari").onsubmit = e => { e.preventDefault(); location.hash = "#/resep?q=" + encodeURIComponent($("#q-dash").value.trim()); };
@@ -355,7 +350,7 @@ async function viewDetail(id) {
           <button class="btn" id="salin-belanja">Salin daftar belanja</button></div>` : ""}
       </section>
       <section class="panel tanya"><h2>Tanya tentang resep ini</h2>
-        <p>${llm ? "Asisten menjawab dari isi resep ini." : "Asisten (LLM) sedang tidak aktif. Langkah dan bahan tetap bisa dibuka di chat."}</p>
+        <p>${llm ? "Asisten menjawab dari isi resep ini." : "Asisten sedang tidak bisa menjawab. Langkah dan bahan tetap bisa dibuka di chat."}</p>
         <div class="saran">${["Bahannya bisa diganti apa?", "Bisa tanpa cabai?", "Garamnya berapa?"].map(t => `<button class="pil" data-tanya="${esc(t)}" ${llm ? "" : "disabled"}>${t}</button>`).join("")}</div>
       </section>
     </div>
@@ -436,5 +431,5 @@ addEventListener("keydown", e => { if (e.key === "Escape" && document.body.class
 addEventListener("hashchange", render);
 
 renderSidebar(); render();
-api("/api/info").then(i => { INFO = i; renderLLM(); renderSidebar(); if (["chat", "resep", "detail", "beranda"].includes(route().nama) && !sibuk) render(); })
-  .catch(() => { $("#llm-status").innerHTML = "<i></i>Server belum siap"; });
+api("/api/info").then(i => { INFO = i; renderSidebar(); if (["chat", "resep", "detail", "beranda"].includes(route().nama) && !sibuk) render(); })
+  .catch(() => {});
