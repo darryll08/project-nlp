@@ -52,9 +52,9 @@ class Pesan(BaseModel):
 @app.get("/api/info")
 def info():
     b = bot()
-    aktif, nama = llm.status()
+    aktif, _ = llm.status()  # nama model sengaja tidak dikirim: UI sama untuk versi Vercel dan lokal (gemma3:4b)
     kategori = b.fitur["kategori"].fillna("").str.split(r"\s*;\s*").explode().value_counts()
-    return {"llm_aktif": aktif, "llm": nama, "jumlah_resep": len(b.resep),
+    return {"llm_aktif": aktif, "jumlah_resep": len(b.resep),
             "kategori": {k: int(v) for k, v in kategori.items() if k}}
 
 

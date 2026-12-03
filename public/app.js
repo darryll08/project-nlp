@@ -20,7 +20,7 @@ const IK = {
   logo: '<svg viewBox="0 0 24 24"><path d="M4 13h16a8 8 0 0 1-16 0zM12 3c1.8 1.8 1.8 4.7 0 6.5-1.8-1.8-1.8-4.7 0-6.5z"/></svg>',
 };
 
-let INFO = { jumlah_resep: 14942, kategori: {}, llm_aktif: false, llm: "" };
+let INFO = { jumlah_resep: 14942, kategori: {}, llm_aktif: false };
 let sesi = bacaLS("ad_sesi", {});
 let pesan = bacaLS("ad_pesan", []);
 let cid = bacaLS("ad_cid", null) || Date.now();     // id percakapan yang sedang dibuka
@@ -51,14 +51,14 @@ function renderSidebar() {
 }
 
 function renderLLM() {
-  const t = INFO.llm_aktif ? `LLM siap · ${INFO.llm}` : "LLM tidak aktif · daftar resep tetap jalan";
+  const t = INFO.llm_aktif ? "LLM siap" : "LLM tidak aktif · daftar resep tetap jalan";
   $("#llm-status").innerHTML = `<i></i>${esc(t)}`;
   $("#llm-status").classList.toggle("siap", INFO.llm_aktif);
   $("#llm-mobile").textContent = INFO.llm_aktif ? "● LLM siap" : "LLM tidak aktif";
 }
 
 // ---------------------------------------------------------------- chat
-const DISCLAIMER = `Demo akademik UAS NLP Kelompok C. Pesanmu dikirim ke Gemini (Google) untuk menyusun jawaban. Bukan sumber informasi medis — periksa sendiri bahan resep bila punya alergi.`;
+const DISCLAIMER = `Demo akademik UAS NLP Kelompok C. Pesanmu diproses model bahasa (LLM) untuk menyusun jawaban. Bukan sumber informasi medis — periksa sendiri bahan resep bila punya alergi.`;
 
 function kartuHTML(m) {
   if (!m.kartu?.length) return "";
