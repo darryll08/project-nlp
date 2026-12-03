@@ -280,8 +280,9 @@ async function viewBeranda() {
   setNav("beranda");
   const main = $("#main");
   if (!BERANDA) {
+    // gagal sekali dicoba lagi: server Vercel bisa gagal saat baru menyala
     main.innerHTML = `<div class="hero"><div class="hero-teks"><div class="kerangka" style="height:180px"></div></div></div>`;
-    try { BERANDA = await api("/api/beranda"); } catch { main.innerHTML = `<div class="isi"><div class="kosong">Beranda gagal dimuat. Periksa koneksi lalu muat ulang halaman.</div></div>`; return; }
+    try { BERANDA = await api("/api/beranda").catch(() => new Promise(r => setTimeout(r, 1500)).then(() => api("/api/beranda"))); } catch { main.innerHTML = `<div class="isi"><div class="kosong">Beranda gagal dimuat. Periksa koneksi lalu muat ulang halaman.</div></div>`; return; }
     if (route().nama !== "beranda") return;
   }
   const B = BERANDA;
