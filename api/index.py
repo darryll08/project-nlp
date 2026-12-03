@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 
 from src import llm, prompt  # noqa: E402
 from src.chatbot import Chatbot  # noqa: E402
-from src.normalisasi import BAHAN_POKOK  # noqa: E402
+from src.normalisasi import BAHAN_POKOK, ekstrak_bahan  # noqa: E402
 from api.foto import foto, slug_awal  # noqa: E402
 
 app = FastAPI(title="Resepin")
@@ -139,7 +139,9 @@ def chat(p: Pesan):
 def daftar(q: str = "", kategori: str = "", kesulitan: str = "", bahan: str = "", pedas: int = 0, mulai: int = 0, n: int = 24):
     b = bot()
     n = max(1, min(n, 60))
-    punya = [x.strip().lower() for x in bahan.split(",") if x.strip()]
+    # teks bebas ("ayam tempe tahu", "daun bawang, telur") dibaca dengan pengenal bahan yang sama dengan chatbot
+    punya = ekstrak_bahan(bahan)[0] if bahan.strip() else []
+    punya = punya or [x.strip().lower() for x in bahan.split(",") if x.strip()]
     if q.strip() or punya:
         ids = [i for i, _ in b.retriever.search(" ".join([q] + punya), 400)]
     else:
@@ -160,7 +162,7 @@ def daftar(q: str = "", kategori: str = "", kesulitan: str = "", bahan: str = ""
             cocok[i] = sum(x in semua for x in punya)
         ids.sort(key=lambda i: (-cocok[i], len(b.bahan_norm[i])))
     items = [ringkas(i) | ({"cocok": cocok[i], "dari": len(punya)} if punya else {}) for i in ids[mulai:mulai + n]]
-    return {"total": len(ids), "items": items}
+    return {"total": len(ids), "items": items, "bahan": punya}
 
 
 @app.get("/api/resep/{rid}")

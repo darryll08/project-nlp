@@ -22,7 +22,7 @@ MASAKAN = [
     ("mie", r"\bmie\b|\bmi\b|bakmi|noodle|kwetiau", "stir fried noodles plate"),
     ("teriyaki", r"teriyaki|yakiniku|bulgogi|yakitori", "beef teriyaki rice bowl"),
     ("lada-hitam", r"lada hitam|blackpepper|black pepper", "black pepper beef stir fry"),
-    ("steak", r"steak|\bstik\b", "beef steak plate"),
+    ("steak", r"steak|\bstik (daging|sapi)\b", "beef steak plate"),
     ("semur", r"semur", "braised beef soy sauce"),
     ("iga", r"\biga\b|\bribs?\b", "grilled beef ribs"),
     ("geprek", r"geprek|penyet", "fried chicken with sambal"),

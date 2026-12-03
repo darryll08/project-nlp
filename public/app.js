@@ -223,9 +223,10 @@ const tombolHati = r => `<button class="hati" data-simpan="${r.id}" aria-pressed
 
 async function muatKatalog(tambah = false) {
   const p = new URLSearchParams({ q: kat.q, kategori: kat.kategori, kesulitan: kat.kesulitan, pedas: kat.pedas, mulai: tambah ? kat.items.length : 0, n: 24 });
-  if (kat.cocok) p.set("bahan", (sesi.bahan || []).join(","));
+  // cocokkan: isi kotak cari dibaca sebagai bahan; kalau kosong, pakai bahan dari chat yang sedang dibuka
+  if (kat.cocok) { p.set("bahan", kat.q.trim() || (sesi.bahan || []).join(",")); p.set("q", ""); }
   const r = await api("/api/resep?" + p);
-  kat.items = tambah ? kat.items.concat(r.items) : r.items; kat.total = r.total;
+  kat.items = tambah ? kat.items.concat(r.items) : r.items; kat.total = r.total; kat.bahan = r.bahan || [];
   for (const x of r.items) if (tersimpan[x.id]) tersimpan[x.id] = x;
   renderKatalog();
 }
@@ -234,7 +235,7 @@ function viewKatalog() {
   setNav("resep");
   const kats = Object.entries(INFO.kategori);
   $("#main").innerHTML = `<div class="kepala"><h1>Semua Resep</h1><p>Masakan rumahan dari Cookpad${kat.pedas ? " · yang pedas" : ""}${kat.kategori.includes(",") ? " · " + esc(kat.kategori.replace(",", " dan ")) : ""}</p></div>
-  <div class="isi"><div class="cari-baris"><label class="cari">${IK.cari}<input id="q" placeholder="Cari masakan atau bahan" aria-label="Cari resep" value="${esc(kat.q)}"></label>
+  <div class="isi"><div class="cari-baris"><label class="cari">${IK.cari}<input id="q" placeholder="${kat.cocok ? "Tulis bahanmu: ayam, tempe, tahu" : "Cari masakan atau bahan"}" aria-label="Cari resep" value="${esc(kat.q)}"></label>
     <button class="btn" id="cocok" aria-pressed="${kat.cocok}">Cocokkan dengan bahanku</button></div>
     <p class="meta" id="cocok-info" hidden></p>
     <div class="kategori" role="group" aria-label="Kategori"><button class="kat" data-kat="" aria-pressed="${!kat.kategori && !kat.pedas}">Semua</button>
@@ -246,7 +247,7 @@ function viewKatalog() {
   $("#q").oninput = e => { clearTimeout(tunda); tunda = setTimeout(() => { kat.q = e.target.value; muatKatalog(); }, 300); };
   $("#kesulitan").onchange = e => { kat.kesulitan = e.target.value; muatKatalog(); };
   $("#cocok").onclick = () => {
-    if (!(sesi.bahan || []).length) { const p = $("#cocok-info"); p.hidden = false; p.textContent = "Belum ada bahan tercatat. Sebutkan bahanmu dulu di Tanya Asisten."; return; }
+    if (!kat.cocok && !kat.q.trim() && !(sesi.bahan || []).length) { const p = $("#cocok-info"); p.hidden = false; p.textContent = "Tulis bahanmu di kotak cari dulu, misalnya: ayam, tempe, tahu"; return; }
     kat.cocok = !kat.cocok; viewKatalog();
   };
   document.querySelectorAll("[data-kat]").forEach(b => b.onclick = () => { kat.kategori = b.dataset.kat; kat.pedas = 0; viewKatalog(); });
@@ -256,7 +257,7 @@ function viewKatalog() {
 function renderKatalog() {
   const el = $("#hasil-kat"); if (!el) return;
   $("#info-kat").innerHTML = `<b>${kat.total.toLocaleString("id-ID")}</b> resep` +
-    (kat.cocok ? `, diurutkan dari yang paling banyak memakai ${esc((sesi.bahan || []).join(", "))}` : "");
+    (kat.cocok ? `, diurutkan dari yang paling banyak memakai ${esc((kat.bahan || []).join(", "))}` : "");
   el.innerHTML = kat.items.length ? `<div class="grid">${kat.items.map(kartuResep).join("")}</div>` +
     (kat.items.length < kat.total ? `<div class="muat"><button class="btn" id="lagi">Tampilkan lagi · ${kat.items.length.toLocaleString("id-ID")} dari ${kat.total.toLocaleString("id-ID")}</button></div>` : "")
     : `<div class="kosong">Tidak ada resep yang cocok. Coba kata lain atau pilih kategori Semua.</div>`;
