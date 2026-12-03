@@ -25,7 +25,7 @@ const IK = {
 };
 
 // foto ilustrasi per masakan (bukan foto resep aslinya); kalau berkasnya belum ada, kotak warna tetap tampil
-const fotoHTML = (src, cls = "", label = true) => `<span class="foto ${cls}">${src ? `<img src="${src}" alt="" loading="lazy" onerror="this.remove()">` : ""}${label ? `<span class="ilus">ilustrasi</span>` : ""}</span>`;
+const fotoHTML = (src, cls = "") => `<span class="foto ${cls}">${src ? `<img src="${src}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span>`;
 const ikonResep = r => `<div class="ikon-baris"><span>${IK.topi}${esc(r.kesulitan || "-")}</span>${r.metode ? `<span>${IK.wajan}${esc(r.metode.split(",")[0])}</span>` : ""}${r.pedas >= 2 ? `<span class="pedas">${IK.cabai}pedas</span>` : ""}</div>`;
 
 let INFO = { jumlah_resep: 14942, kategori: {}, llm_aktif: false };
@@ -75,7 +75,7 @@ function kartuHTML(m) {
     const status = !Array.isArray(k.kurang) ? "" : k.kurang.length
       ? `<span class="nota"><b>Kurang ${k.kurang.length}</b>${esc(k.kurang.slice(0, 4).join(", "))}${k.kurang.length > 4 ? ", …" : ""}</span>`
       : `<span class="siap">${IK.cek}Bisa langsung dimasak</span>`;
-    return `<button class="baris ada-thumb" data-nomor="${k.nomor || ""}" data-id="${k.id}"><span class="no">${k.nomor || i + 1}</span>${fotoHTML(k.foto, "thumb", false)}
+    return `<button class="baris ada-thumb" data-nomor="${k.nomor || ""}" data-id="${k.id}"><span class="no">${k.nomor || i + 1}</span>${fotoHTML(k.foto, "thumb")}
       <span><span class="judul">${esc(k.judul)}</span><span class="meta" style="display:block">${esc([k.kesulitan, k.metode, k.n_bahan + " bahan"].filter(Boolean).join(" · "))}</span></span>
       <span class="kanan">${titik || "Buka"}${titik ? "" : IK.kanan}</span>${status ? `<span class="status-baris">${status}</span>` : ""}</button>`;
   };
@@ -267,7 +267,7 @@ function renderKatalog() {
 function viewTersimpan() {
   setNav("tersimpan");
   const xs = Object.values(tersimpan);
-  $("#main").innerHTML = `<div class="kepala"><h1>Tersimpan</h1><p>Hanya di browser ini</p></div>
+  $("#main").innerHTML = `<div class="kepala"><h1>Tersimpan</h1></div>
     <div class="isi">${xs.length ? `<div class="grid">${xs.map(kartuResep).join("")}</div>` : `<div class="kosong">Belum ada resep tersimpan. Tekan ikon hati di kartu resep untuk menyimpannya.</div>`}</div>`;
 }
 
@@ -303,11 +303,11 @@ async function viewBeranda() {
     </section>
 
     <section class="seksi"><div class="seksi-kepala"><div><h2>Resep pilihan</h2><p>Kumpulan resep untuk masakan hari ini</p></div></div>
-      <div class="koleksi">${B.pilihan.map(k => `<a class="kol" href="#/resep?${k.filter}"><span class="mozaik">${k.resep.map(r => fotoHTML(r.foto, "", false)).join("")}</span>
+      <div class="koleksi">${B.pilihan.map(k => `<a class="kol" href="#/resep?${k.filter}"><span class="mozaik">${k.resep.map(r => fotoHTML(r.foto)).join("")}</span>
         <span class="jumlah">${angka(k.jumlah)} resep</span><b>${esc(k.nama)}</b></a>`).join("")}</div></section>
 
     <section class="seksi"><div class="seksi-kepala"><div><h2>Kategori</h2><p>Pilih bahan utama</p></div><a class="lihat" href="#/resep">Semua kategori${IK.kanan}</a></div>
-      <div class="kat-bulat">${B.kategori.map(k => `<a href="#/resep?kategori=${encodeURIComponent(k.nama)}">${fotoHTML(k.foto, "", false)}<span>${esc(k.nama.replace(" & seafood", ""))}<small>${angka(k.jumlah)}</small></span></a>`).join("")}</div></section>
+      <div class="kat-bulat">${B.kategori.map(k => `<a href="#/resep?kategori=${encodeURIComponent(k.nama)}">${fotoHTML(k.foto)}<span>${esc(k.nama.replace(" & seafood", ""))}<small>${angka(k.jumlah)}</small></span></a>`).join("")}</div></section>
 
     <section class="seksi"><div class="seksi-kepala"><div><h2>Cari resep</h2><p>Ketik nama masakan atau bahan</p></div><a class="lihat" href="#/resep">Lihat semua${IK.kanan}</a></div>
       <form class="cari-dash" id="form-cari"><label class="cari">${IK.cari}<input id="q-dash" placeholder="Rendang, sop iga, tahu isi" aria-label="Cari resep"></label><button class="btn utama">Cari</button></form>
@@ -315,7 +315,7 @@ async function viewBeranda() {
 
     <section class="seksi"><div class="ajak"><div><h2>Bingung mau masak apa?</h2><p>Ceritakan bahan, alergi, atau selera pedasmu. Asisten memilihkan resep dan menjawab pertanyaan soal langkahnya.</p></div>
       <a class="btn" href="#/tanya">Mulai tanya</a></div>
-      <p class="kecil kredit">Foto ilustrasi: <a href="/img/m/KREDIT.md" target="_blank" rel="noopener">Wikimedia Commons</a></p></section>
+</section>
   </div>`;
   $("#form-hero").onsubmit = e => { e.preventDefault(); const t = $("#masukan-hero").value.trim(); if (t) kirim(t); else location.hash = "#/tanya"; };
   $("#form-cari").onsubmit = e => { e.preventDefault(); location.hash = "#/resep?q=" + encodeURIComponent($("#q-dash").value.trim()); };
