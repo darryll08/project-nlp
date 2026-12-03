@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT))
 
 from src import llm, prompt  # noqa: E402
 from src.chatbot import Chatbot  # noqa: E402
+from src.normalisasi import BAHAN_POKOK  # noqa: E402
 
 app = FastAPI(title="Resepin")
 
@@ -125,7 +126,7 @@ def detail(rid: int):
     return ringkas(rid) | {
         "bahan": [x.strip() for x in str(r["bahan"]).split(" | ") if x.strip()],
         "langkah": [x.strip() for x in str(r["langkah"]).split(" | ") if x.strip()],
-        "bahan_norm": b.bahan_norm[rid]}
+        "bahan_norm": b.bahan_norm[rid], "pokok": sorted(BAHAN_POKOK)}
 
 
 # Lokal: sajikan folder public/ juga (di Vercel file statis dilayani langsung, bukan lewat fungsi ini)

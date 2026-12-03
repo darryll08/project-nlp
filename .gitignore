@@ -42,3 +42,6 @@ scripts/buat_html_cek_relevan.py
 scripts/terapkan_lembar_cek.py
 scripts/saran_relevan.py
 scripts/verifikasi_llm.py
+
+.impeccable/
+.taste-skill/
